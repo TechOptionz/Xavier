@@ -1,0 +1,97 @@
+/* Xavier global tokens. Brand palette + surface tones live here; layout stays inline in the components
+   (see lib/sx.ts). Ported unchanged from the approved design export (xavier.css). */
+:root{
+/* Brand palette */
+--x-teal:#58CBC0;--x-crimson:#F3385F;--x-deep:#19515E;--x-soft:#E0F3EF;--x-mute:#C4E6E1;--x-warm:#FAF9F6;--x-blush:#FCEEF1;--x-white:#fff;--x-ink:#1B1117;
+/* Type and spacing steps (desktop) */
+--h1:72px;--h2:48px;--h3:40px;--h4:24px;--tlg:20px;--tmd:18px;--blg:16px;--btn:15px;--bsm:14px;--lab:14px;--cap:12px;
+--gut:40px;--pad:40px;--sec:100px;--sech:50px;--herot:140px;--heroti:150px;--herob:88px;
+--stack:48px;--hg:24px;--splitgap:96px;--cardpad:32px;
+--c2:repeat(2,minmax(0,1fr));--c3:repeat(3,minmax(0,1fr));--c4:repeat(4,minmax(0,1fr));
+--split:minmax(0,1fr) minmax(0,1fr);--faqcols:minmax(0,1fr) minmax(0,796px);--bandcols:minmax(0,1fr) minmax(0,558px);
+--herocards:minmax(0,856fr) minmax(0,328fr);--heroh:400px;--wide:span 2;--feat:minmax(0,562px) minmax(0,1fr);
+--o1:16px;--o2:62px;--o3:0px;--o4:40px;
+--ddesk:flex;--dmob:none;--btnw:auto;--endalign:end;
+--on-crimson:#1B1117;--logow:160px;--logowf:180px;--striph:300px;--striph2:210px;--stripw:92px;--gcols:4;--h1s:60px;--flipo:-1;--flipp:1;--pin:1;--stickpos:sticky;--hsov:hidden;--stageh:100vh;--dph:none;--dnph:block;--dnphf:flex;--herot2:calc(84px + clamp(28px,5vh,64px));--herob2:clamp(36px,6vh,72px);--heroph:clamp(340px,calc(100vh - 230px),600px);
+--ph:repeating-linear-gradient(135deg,rgba(25,81,94,.06) 0 14px,rgba(25,81,94,.12) 14px 28px);
+--phd:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,rgba(255,255,255,.11) 14px 28px);
+}
+/* Surface tones: set data-tone on a section (or card) and read the --s-* tokens inline. */
+:root,[data-tone]{--s-bg:#fff;--s-fg:#1B1117;--s-sub:#60565C;--s-line:rgba(25,81,94,.16);--s-link:#19515E;--s-out:#19515E;--s-ph:var(--ph);--s-card:#fff;--focus:#19515E;--phc:rgba(27,17,23,.55)}
+[data-tone="soft"]{--s-bg:#E0F3EF}
+[data-tone="mute"]{--s-bg:#C4E6E1;--s-line:rgba(25,81,94,.24)}
+[data-tone="warm"]{--s-bg:#FAF9F6}
+[data-tone="blush"]{--s-bg:#FCEEF1;--s-line:rgba(243,56,95,.22)}
+[data-tone="deep"]{--s-bg:#19515E;--s-fg:#fff;--s-sub:rgba(255,255,255,.84);--s-line:rgba(255,255,255,.2);--s-link:#58CBC0;--s-out:#fff;--s-ph:var(--phd);--s-card:rgba(255,255,255,.08);--focus:#58CBC0}
+@media (max-width:1199px){:root{
+--h1:56px;--h2:40px;--h3:34px;--h4:22px;--tlg:19px;--tmd:17px;--blg:15px;--btn:14px;--bsm:13px;--lab:13px;--cap:11px;
+--gut:24px;--pad:24px;--sec:80px;--sech:40px;--herot:130px;--heroti:130px;--herob:72px;
+--stack:40px;--hg:18px;--splitgap:48px;--cardpad:24px;
+--c3:repeat(2,minmax(0,1fr));--c4:repeat(2,minmax(0,1fr));
+--faqcols:minmax(0,1fr);--bandcols:minmax(0,1fr);--herocards:minmax(0,2fr) minmax(0,1fr);--feat:minmax(0,1fr) minmax(0,1fr);
+--o1:0px;--o2:0px;--o3:0px;--o4:0px;--ddesk:none;--dmob:flex;--gcols:3;--h1s:44px;--heroph:clamp(320px,52vh,480px);
+}}
+@media (max-width:759px){:root{
+--h1:36px;--h2:32px;--h3:28px;--h4:20px;--tlg:18px;--tmd:16px;
+--gut:12px;--pad:12px;--sec:60px;--sech:32px;--herot:112px;--heroti:112px;--herob:56px;
+--stack:32px;--hg:16px;--splitgap:32px;
+--c2:minmax(0,1fr);--c3:minmax(0,1fr);--c4:minmax(0,1fr);--split:minmax(0,1fr);
+--herocards:minmax(0,1fr);--heroh:230px;--heroph:280px;--herot2:112px;--wide:span 1;--feat:minmax(0,1fr);--btnw:100%;--logow:128px;--logowf:140px;--striph:171px;--striph2:162px;--stripw:128px;--gcols:2;--h1s:34px;--flipo:0;--flipp:0;--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none;--endalign:start;
+}}
+/* Reduced motion: scroll-driven sections fall back to normal flow. */
+html[data-reduce]{--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none}
+@media (prefers-reduced-motion:reduce){:root{--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:#fff;color:#212529;font-family:var(--font-inter),Inter,system-ui,sans-serif;font-size:16px;line-height:1.4;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:#19515E;text-decoration:none}a:hover{color:#1B1117}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::placeholder{color:var(--phc,rgba(27,17,23,.55))}
+select option{color:#1B1117}
+/* Hover states that reach a child (cannot be inline): chevron becomes an arrow; link chevron nudges. */
+[data-btn] svg,[data-btn] svg path,[data-link] svg{transition:opacity .4s,transform .4s}
+[data-btn] [data-shaft]{opacity:0}
+[data-btn]:hover [data-shaft]{opacity:1}
+[data-btn]:hover svg,[data-link]:hover svg{transform:translateX(2px)}
+@keyframes xspin{to{transform:rotate(360deg)}}
+
+/* Interaction states. The export declared these per element (style-hover / style-active / style-focus);
+   they are named utilities here and must outrank the inline base declarations. */
+.hv-nav:hover{color:#19515E!important;background:#E0F3EF!important}
+.hv-card:hover{border-color:#58CBC0!important}
+.hv-line:hover{background:var(--s-line)!important}
+.hv-sub:hover{color:#60565C!important}
+.hv-fg:hover{color:var(--s-fg)!important}
+.hv-tint:hover{background:rgba(25,81,94,.08)!important}
+.hv-fade:hover{opacity:.82!important}
+.hv-glass:hover{background:rgba(255,255,255,.1)!important}
+.ac-96:active{transform:scale(.96)!important}
+.ac-98:active{transform:scale(.98)!important}
+.ac-99:active{transform:scale(.99)!important}
+.fc-field:focus{border-color:#19515E!important;box-shadow:0 0 0 1px #19515E!important}
+
+/* Scroll reveals: hide targets before hydration so server-rendered content does not flash. The motion
+   engine takes over with inline styles and sets data-motion; a head-script timeout sets it as a failsafe,
+   and without JavaScript the rule never applies. */
+html[data-js]:not([data-motion]) [data-reveal]{opacity:0}
+
+/* First-screen entrance animations. Same motion as the scroll reveals (lib/motion.ts) but driven by CSS
+   so they begin at first paint instead of after hydration. data-enter = fade | up | rise | block.
+   Keyframes start at 1% opacity rather than 0: it looks the same, but browsers only count an element
+   as painted (Largest Contentful Paint) once its opacity is above zero. */
+@keyframes xenter{from{opacity:.01;transform:translateY(var(--enter-y,0px))}to{opacity:1;transform:none}}
+@keyframes xword{from{opacity:.01;transform:translateY(5px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes xfade{from{opacity:.01}to{opacity:1}}
+[data-enter]{animation:xenter 1s cubic-bezier(.22,1,.36,1) backwards}
+[data-enter="up"]{--enter-y:10px}[data-enter="rise"]{--enter-y:20px}[data-enter="block"]{--enter-y:40px}
+[data-enter][data-delay="100"]{animation-delay:.1s}[data-enter][data-delay="200"]{animation-delay:.2s}[data-enter][data-delay="300"]{animation-delay:.3s}
+[data-enter][data-delay="400"]{animation-delay:.4s}[data-enter][data-delay="500"]{animation-delay:.5s}[data-enter][data-delay="600"]{animation-delay:.6s}
+[data-enter-word]{display:inline-block;animation:xword .8s cubic-bezier(.6,0,.4,1) backwards;animation-delay:calc(100ms + var(--i,0) * 20ms)}
+@media (prefers-reduced-motion:reduce){[data-enter],[data-enter-word]{animation:xfade .2s backwards;animation-delay:0s}}
+
+/* Utilities */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:16px;top:-64px;z-index:100;padding:10px 14px;border-radius:10px;background:#19515E;color:#fff;font-size:14px;font-weight:500;transition:top .2s}
+.skip-link:focus{top:16px;color:#fff}
+.hp-field{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}

@@ -22,7 +22,7 @@ npm run lint         # ESLint (next/core-web-vitals + typescript)
 npm run typecheck    # tsc --noEmit, strict
 npm run build        # production build
 npm run start        # serve the production build on http://localhost:3000
-npm test             # Playwright against the production build (builds and starts its own server on :3100)
+npm test             # Playwright against the production build (rebuilds, then serves on :3100; stop `npm run start` first)
 npm run test:dev     # the same suite against `next dev` (:3101)
 ```
 
@@ -133,8 +133,8 @@ All listeners, observers and timers are removed on unmount; the suite runs under
   where the original is too small to fill the frame), a pictogram tile, or a numbered step panel.
 - Everything goes through `next/image` (WebP, quality 90; 80 for the large first-screen frames), lazy below the
   fold, never upscaled. Hero images are preloaded with high fetch priority.
-- The logo is the original from xavier.ae rendered to a transparent PNG (`npm`-free script:
-  `node tests/tools/render-logo.mjs`). See docs/CONTENT_REVIEW.md, section E.
+- The logo is the original from xavier.ae rendered to a transparent PNG by `node tests/tools/render-logo.mjs`
+  (source in `assets-source/`). See docs/CONTENT_REVIEW.md, section E.
 
 ## Forms
 
@@ -174,5 +174,3 @@ node tests/tools/sections.mjs about 390   # section-by-section height comparison
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md) — functional, build and performance results
 - [docs/CONTENT_REVIEW.md](docs/CONTENT_REVIEW.md) — open business-content questions
 - [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) — hosting, environment variables, go-live checklist
-#   X a v i e r  
- 

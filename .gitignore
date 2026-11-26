@@ -1,0 +1,24 @@
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
+Thumbs.db
+test-results/
+playwright-report/
+# Screenshots are regenerated with `npm run visual:reference` / `visual:next`.
+docs/visual/diff/*/
+# Large generated artefacts (regenerate with the commands in README.md). Summaries stay in the repo.
+docs/visual/reference/
+docs/visual/next/
+docs/visual/scroll/reference/
+docs/visual/scroll/next/
+docs/visual/scroll/diff/
+docs/lighthouse/*.json
+*.log

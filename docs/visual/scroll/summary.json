@@ -1,0 +1,78 @@
+[
+  {
+    "name": "home-hscroll-0",
+    "diffPct": 0.13
+  },
+  {
+    "name": "home-hscroll-50",
+    "diffPct": 0
+  },
+  {
+    "name": "home-hscroll-100",
+    "diffPct": 0
+  },
+  {
+    "name": "home-collage-stage1",
+    "diffPct": 0.04
+  },
+  {
+    "name": "home-collage-stage2",
+    "diffPct": 0.01
+  },
+  {
+    "name": "home-collage-stage3",
+    "diffPct": 0.01
+  },
+  {
+    "name": "locations-hscroll-60",
+    "diffPct": 0.38
+  },
+  {
+    "name": "gallery-hscroll-40",
+    "diffPct": 0.14
+  },
+  {
+    "name": "ejari-flow-step1",
+    "diffPct": 0.16
+  },
+  {
+    "name": "ejari-flow-step2",
+    "diffPct": 0.02
+  },
+  {
+    "name": "ejari-flow-step3",
+    "diffPct": 0.03
+  },
+  {
+    "name": "business-setup-flow-step2",
+    "diffPct": 0.16
+  },
+  {
+    "name": "about-sticky-mid",
+    "diffPct": 0.21
+  },
+  {
+    "name": "about-sticky-late",
+    "diffPct": 0.14
+  },
+  {
+    "name": "corporate-sticky-mid",
+    "diffPct": 0.13
+  },
+  {
+    "name": "spaces-stack-2",
+    "diffPct": 0.14
+  },
+  {
+    "name": "spaces-stack-4",
+    "diffPct": 0
+  },
+  {
+    "name": "trademark-stack-3",
+    "diffPct": 0.13
+  },
+  {
+    "name": "pro-timeline",
+    "diffPct": 0.13
+  }
+]

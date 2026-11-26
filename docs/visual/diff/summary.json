@@ -1,0 +1,506 @@
+[
+  {
+    "vp": "desktop",
+    "name": "home",
+    "refHeight": 13065,
+    "nextHeight": 13065,
+    "heightDelta": 0,
+    "diffPct": 0.03
+  },
+  {
+    "vp": "desktop",
+    "name": "about",
+    "refHeight": 6580,
+    "nextHeight": 6580,
+    "heightDelta": 0,
+    "diffPct": 0.06
+  },
+  {
+    "vp": "desktop",
+    "name": "spaces",
+    "refHeight": 5953,
+    "nextHeight": 5953,
+    "heightDelta": 0,
+    "diffPct": 0.05
+  },
+  {
+    "vp": "desktop",
+    "name": "services",
+    "refHeight": 4435,
+    "nextHeight": 4435,
+    "heightDelta": 0,
+    "diffPct": 0.06
+  },
+  {
+    "vp": "desktop",
+    "name": "service-ejari",
+    "refHeight": 8725,
+    "nextHeight": 8725,
+    "heightDelta": 0,
+    "diffPct": 0.04
+  },
+  {
+    "vp": "desktop",
+    "name": "service-corporate",
+    "refHeight": 7841,
+    "nextHeight": 7841,
+    "heightDelta": 0,
+    "diffPct": 0.04
+  },
+  {
+    "vp": "desktop",
+    "name": "service-pro",
+    "refHeight": 8006,
+    "nextHeight": 8006,
+    "heightDelta": 0,
+    "diffPct": 0.04
+  },
+  {
+    "vp": "desktop",
+    "name": "service-business-setup",
+    "refHeight": 8706,
+    "nextHeight": 8706,
+    "heightDelta": 0,
+    "diffPct": 0.03
+  },
+  {
+    "vp": "desktop",
+    "name": "service-trademark-registration",
+    "refHeight": 7661,
+    "nextHeight": 7661,
+    "heightDelta": 0,
+    "diffPct": 0.04
+  },
+  {
+    "vp": "desktop",
+    "name": "locations",
+    "refHeight": 4411,
+    "nextHeight": 4411,
+    "heightDelta": 0,
+    "diffPct": 0.13
+  },
+  {
+    "vp": "desktop",
+    "name": "location-al-muteena",
+    "refHeight": 6309,
+    "nextHeight": 6309,
+    "heightDelta": 0,
+    "diffPct": 0.08
+  },
+  {
+    "vp": "desktop",
+    "name": "location-alsaqar-business-tower",
+    "refHeight": 6065,
+    "nextHeight": 6065,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "desktop",
+    "name": "location-ibn-battuta-gate",
+    "refHeight": 6065,
+    "nextHeight": 6065,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "desktop",
+    "name": "location-al-khabeesi",
+    "refHeight": 6287,
+    "nextHeight": 6287,
+    "heightDelta": 0,
+    "diffPct": 0.08
+  },
+  {
+    "vp": "desktop",
+    "name": "location-al-mashriq",
+    "refHeight": 6065,
+    "nextHeight": 6065,
+    "heightDelta": 0,
+    "diffPct": 0.06
+  },
+  {
+    "vp": "desktop",
+    "name": "gallery",
+    "refHeight": 5399,
+    "nextHeight": 5399,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "desktop",
+    "name": "contact",
+    "refHeight": 2777,
+    "nextHeight": 2777,
+    "heightDelta": 0,
+    "diffPct": 0.17
+  },
+  {
+    "vp": "desktop",
+    "name": "find-a-space",
+    "refHeight": 2382,
+    "nextHeight": 2382,
+    "heightDelta": 0,
+    "diffPct": 0.12
+  },
+  {
+    "vp": "desktop",
+    "name": "faq",
+    "refHeight": 2070,
+    "nextHeight": 2070,
+    "heightDelta": 0,
+    "diffPct": 0.13
+  },
+  {
+    "vp": "desktop",
+    "name": "privacy",
+    "refHeight": 1911,
+    "nextHeight": 1911,
+    "heightDelta": 0,
+    "diffPct": 0.19
+  },
+  {
+    "vp": "desktop",
+    "name": "terms",
+    "refHeight": 1935,
+    "nextHeight": 1911,
+    "heightDelta": -24,
+    "diffPct": 4.93
+  },
+  {
+    "vp": "tablet",
+    "name": "home",
+    "refHeight": 11650,
+    "nextHeight": 11650,
+    "heightDelta": 0,
+    "diffPct": 0.08
+  },
+  {
+    "vp": "tablet",
+    "name": "about",
+    "refHeight": 6077,
+    "nextHeight": 6077,
+    "heightDelta": 0,
+    "diffPct": 0.1
+  },
+  {
+    "vp": "tablet",
+    "name": "spaces",
+    "refHeight": 5548,
+    "nextHeight": 5548,
+    "heightDelta": 0,
+    "diffPct": 0.1
+  },
+  {
+    "vp": "tablet",
+    "name": "services",
+    "refHeight": 4506,
+    "nextHeight": 4506,
+    "heightDelta": 0,
+    "diffPct": 0.1
+  },
+  {
+    "vp": "tablet",
+    "name": "service-ejari",
+    "refHeight": 9294,
+    "nextHeight": 9294,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "tablet",
+    "name": "service-corporate",
+    "refHeight": 8371,
+    "nextHeight": 8371,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "tablet",
+    "name": "service-pro",
+    "refHeight": 8618,
+    "nextHeight": 8618,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "tablet",
+    "name": "service-business-setup",
+    "refHeight": 9149,
+    "nextHeight": 9149,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "tablet",
+    "name": "service-trademark-registration",
+    "refHeight": 8304,
+    "nextHeight": 8304,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "tablet",
+    "name": "locations",
+    "refHeight": 4135,
+    "nextHeight": 4135,
+    "heightDelta": 0,
+    "diffPct": 0.18
+  },
+  {
+    "vp": "tablet",
+    "name": "location-al-muteena",
+    "refHeight": 6362,
+    "nextHeight": 6362,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "tablet",
+    "name": "location-alsaqar-business-tower",
+    "refHeight": 6245,
+    "nextHeight": 6245,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "tablet",
+    "name": "location-ibn-battuta-gate",
+    "refHeight": 6245,
+    "nextHeight": 6245,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "tablet",
+    "name": "location-al-khabeesi",
+    "refHeight": 6341,
+    "nextHeight": 6341,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "tablet",
+    "name": "location-al-mashriq",
+    "refHeight": 6245,
+    "nextHeight": 6245,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "tablet",
+    "name": "gallery",
+    "refHeight": 4906,
+    "nextHeight": 4906,
+    "heightDelta": 0,
+    "diffPct": 0.16
+  },
+  {
+    "vp": "tablet",
+    "name": "contact",
+    "refHeight": 3334,
+    "nextHeight": 3334,
+    "heightDelta": 0,
+    "diffPct": 0.17
+  },
+  {
+    "vp": "tablet",
+    "name": "find-a-space",
+    "refHeight": 2928,
+    "nextHeight": 2928,
+    "heightDelta": 0,
+    "diffPct": 0.15
+  },
+  {
+    "vp": "tablet",
+    "name": "faq",
+    "refHeight": 2310,
+    "nextHeight": 2310,
+    "heightDelta": 0,
+    "diffPct": 0.21
+  },
+  {
+    "vp": "tablet",
+    "name": "privacy",
+    "refHeight": 1954,
+    "nextHeight": 1954,
+    "heightDelta": 0,
+    "diffPct": 0.27
+  },
+  {
+    "vp": "tablet",
+    "name": "terms",
+    "refHeight": 1954,
+    "nextHeight": 1954,
+    "heightDelta": 0,
+    "diffPct": 0.27
+  },
+  {
+    "vp": "mobile",
+    "name": "home",
+    "refHeight": 11686,
+    "nextHeight": 11686,
+    "heightDelta": 0,
+    "diffPct": 0.16
+  },
+  {
+    "vp": "mobile",
+    "name": "about",
+    "refHeight": 7333,
+    "nextHeight": 7333,
+    "heightDelta": 0,
+    "diffPct": 0.26
+  },
+  {
+    "vp": "mobile",
+    "name": "spaces",
+    "refHeight": 7771,
+    "nextHeight": 7771,
+    "heightDelta": 0,
+    "diffPct": 0.09
+  },
+  {
+    "vp": "mobile",
+    "name": "services",
+    "refHeight": 4577,
+    "nextHeight": 4577,
+    "heightDelta": 0,
+    "diffPct": 0.17
+  },
+  {
+    "vp": "mobile",
+    "name": "service-ejari",
+    "refHeight": 10926,
+    "nextHeight": 10926,
+    "heightDelta": 0,
+    "diffPct": 0.1
+  },
+  {
+    "vp": "mobile",
+    "name": "service-corporate",
+    "refHeight": 11062,
+    "nextHeight": 11062,
+    "heightDelta": 0,
+    "diffPct": 0.08
+  },
+  {
+    "vp": "mobile",
+    "name": "service-pro",
+    "refHeight": 11451,
+    "nextHeight": 11451,
+    "heightDelta": 0,
+    "diffPct": 0.06
+  },
+  {
+    "vp": "mobile",
+    "name": "service-business-setup",
+    "refHeight": 10524,
+    "nextHeight": 10524,
+    "heightDelta": 0,
+    "diffPct": 0.12
+  },
+  {
+    "vp": "mobile",
+    "name": "service-trademark-registration",
+    "refHeight": 10870,
+    "nextHeight": 10870,
+    "heightDelta": 0,
+    "diffPct": 0.07
+  },
+  {
+    "vp": "mobile",
+    "name": "locations",
+    "refHeight": 4556,
+    "nextHeight": 4556,
+    "heightDelta": 0,
+    "diffPct": 0.28
+  },
+  {
+    "vp": "mobile",
+    "name": "location-al-muteena",
+    "refHeight": 8360,
+    "nextHeight": 8360,
+    "heightDelta": 0,
+    "diffPct": 0.19
+  },
+  {
+    "vp": "mobile",
+    "name": "location-alsaqar-business-tower",
+    "refHeight": 8350,
+    "nextHeight": 8350,
+    "heightDelta": 0,
+    "diffPct": 0.19
+  },
+  {
+    "vp": "mobile",
+    "name": "location-ibn-battuta-gate",
+    "refHeight": 8293,
+    "nextHeight": 8293,
+    "heightDelta": 0,
+    "diffPct": 0.15
+  },
+  {
+    "vp": "mobile",
+    "name": "location-al-khabeesi",
+    "refHeight": 8335,
+    "nextHeight": 8335,
+    "heightDelta": 0,
+    "diffPct": 0.13
+  },
+  {
+    "vp": "mobile",
+    "name": "location-al-mashriq",
+    "refHeight": 8314,
+    "nextHeight": 8314,
+    "heightDelta": 0,
+    "diffPct": 0.11
+  },
+  {
+    "vp": "mobile",
+    "name": "gallery",
+    "refHeight": 4110,
+    "nextHeight": 4110,
+    "heightDelta": 0,
+    "diffPct": 0.37
+  },
+  {
+    "vp": "mobile",
+    "name": "contact",
+    "refHeight": 4480,
+    "nextHeight": 4480,
+    "heightDelta": 0,
+    "diffPct": 0.24
+  },
+  {
+    "vp": "mobile",
+    "name": "find-a-space",
+    "refHeight": 3760,
+    "nextHeight": 3760,
+    "heightDelta": 0,
+    "diffPct": 0.19
+  },
+  {
+    "vp": "mobile",
+    "name": "faq",
+    "refHeight": 2887,
+    "nextHeight": 2887,
+    "heightDelta": 0,
+    "diffPct": 0.28
+  },
+  {
+    "vp": "mobile",
+    "name": "privacy",
+    "refHeight": 2589,
+    "nextHeight": 2567,
+    "heightDelta": -22,
+    "diffPct": 6.23
+  },
+  {
+    "vp": "mobile",
+    "name": "terms",
+    "refHeight": 2589,
+    "nextHeight": 2567,
+    "heightDelta": -22,
+    "diffPct": 6.23
+  }
+]
