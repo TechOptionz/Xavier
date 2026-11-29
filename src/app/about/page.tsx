@@ -17,15 +17,17 @@ export const metadata = pageMetadata({
 });
 
 const APPROACH: StickyItem[] = [
-  { pic: { pid: 'about-05', mode: 'inset' }, ar: '576/260', t: 'Reception', d: '' },
-  { pic: { pid: 'about-06' }, ar: '4/5', mw: '440px', t: 'Corridor', d: '' },
-  { pic: { pid: 'about-07', mode: 'inset' }, ar: '4/3', t: 'Private office', d: '' },
-  { pic: { pid: 'about-08', mode: 'inset' }, ar: '4/3', t: 'Shared office', d: '' },
-  { pic: { pid: 'about-09', mode: 'inset' }, ar: '16/9', t: 'Meeting room', d: '' },
+  // Every frame is full-width and photograph-filled. The reception photograph is a wide panorama
+  // (770x279), so it leads as a banner; the rest share one 3:2 format.
+  { pic: { pid: 'about-05' }, ar: '5/2', t: 'Reception', d: '' },
+  { pic: { pid: 'about-06', pos: '50% 62%' }, ar: '3/2', t: 'Corridor', d: '' },
+  { pic: { pid: 'about-07' }, ar: '3/2', t: 'Private office', d: '' },
+  { pic: { pid: 'about-08' }, ar: '3/2', t: 'Shared office', d: '' },
+  { pic: { pid: 'about-09' }, ar: '3/2', t: 'Meeting room', d: '' },
 ];
 
-// Photo strip, in the approved order.
-const STRIP = ['021', '140', '141', '022', '062', '120'];
+// Photo strip: uniform 3:2 tiles (stock photographs, none repeated from the section above).
+const STRIP = ['166', '168', '167', '169', '170', '171'];
 
 export default function AboutPage() {
   return (
@@ -48,7 +50,7 @@ export default function AboutPage() {
           <div data-reveal="fade" style={sx('display:flex;gap:16px;height:var(--striph2);margin-right:calc(-1 * var(--gut) - 120px)')}>
             {STRIP.map((id) => {
               const f = FILES[id];
-              return <Image key={id} src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="300px" quality={IMAGE_QUALITY} loading="lazy" style={sx('flex:none;height:100%;width:auto;border-radius:12px;display:block')} />;
+              return <Image key={id} src={f.src} alt={f.alt} width={f.w} height={f.h} sizes="360px" quality={IMAGE_QUALITY} loading="lazy" style={sx('flex:none;height:100%;width:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block')} />;
             })}
           </div>
         </div>

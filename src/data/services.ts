@@ -5,7 +5,10 @@
 export type Tone = 'white' | 'soft' | 'mute' | 'warm' | 'blush' | 'deep';
 export type ToneKey = 'hero' | 'intro' | 'purpose' | 'areas' | 'cta' | 'suited' | 'process' | 'faq' | 'related' | 'band';
 
-export interface ServiceItem { t: string; d: string; i: string }
+/** `p` is an optional photograph (three-digit file prefix) for layouts that show a media frame per item. */
+export interface ServiceItem { t: string; d: string; i: string; p?: string }
+/** Process layouts: pinned split, horizontal rail, stacking cards, alternating timeline, expanding panels. */
+export type ProcessLayout = 'scroll' | 'rail' | 'stack' | 'timeline' | 'panels';
 export interface ServicePage {
   label: string;
   /** Hero image on the left when true. */
@@ -14,14 +17,18 @@ export interface ServicePage {
   side: 'left' | 'right';
   /** Layout of the "areas of assistance" section. */
   areas: 'cards' | 'sticky' | 'list' | 'stack';
-  /** Layout of the process section. */
-  steps: 'scroll' | 'numbered' | 'timeline' | 'tabs';
+  /** Layout of the process section (components/services/ServiceProcess.tsx). */
+  steps: ProcessLayout;
   tones: Record<ToneKey, Tone>;
   introH: string; intro: string[]; verify: string;
   purposeH: string; purpose: string;
   areasH: string; items: ServiceItem[];
   suitedH: string; suited: string[];
+  /** Photograph beside the suitability list (three-digit file prefix, data/images.ts). */
+  suitedPhoto: string;
   stepsH: string; stepList: Array<[string, string]>;
+  /** One photograph per step (three-digit file prefixes, data/images.ts). Illustrative stock, not Xavier premises. */
+  stepPhotos: string[];
   ctaH: string; ctaP: string; ctaLabel: string;
   faqs: Array<{ q: string; a: string }>;
 }
@@ -55,15 +62,17 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     purpose: 'When your office and its tenancy registration are discussed together, there are fewer parties to coordinate. Tell the team which Xavier location you are considering and what you need the registration for, and they will explain the support available.',
     areasH: 'What you can ask us about.',
     items: [
-      { t: 'EJARI for a Xavier office', d: 'Ask how tenancy registration works with the office you are enquiring about.', i: SERVICE_ICONS.building },
-      { t: 'New registrations', d: 'Discuss registering a tenancy for a new office arrangement.', i: SERVICE_ICONS.docCheck },
-      { t: 'Renewals and changes', d: 'Raise questions about renewing or updating an existing registration.', i: SERVICE_ICONS.refresh },
-      { t: 'Documents', d: 'Find out which documents the team needs from you before starting.', i: SERVICE_ICONS.doc }
+      { t: 'EJARI for a Xavier office', d: 'Ask how tenancy registration works with the office you are enquiring about.', i: SERVICE_ICONS.building, p: '163' },
+      { t: 'New registrations', d: 'Discuss registering a tenancy for a new office arrangement.', i: SERVICE_ICONS.docCheck, p: '203' },
+      { t: 'Renewals and changes', d: 'Raise questions about renewing or updating an existing registration.', i: SERVICE_ICONS.refresh, p: '196' },
+      { t: 'Documents', d: 'Find out which documents the team needs from you before starting.', i: SERVICE_ICONS.doc, p: '193' }
     ],
     suitedH: 'Who this service is for.',
     suited: ['Businesses taking an office with Xavier', 'Companies applying for or renewing a trade licence', 'Entrepreneurs setting up a first office in Dubai', 'Teams moving to a new business address'],
+    suitedPhoto: '157',
     stepsH: 'How to get started.',
     stepList: [['Tell us about your office', 'Share the Xavier location and office type you are considering.'], ['Confirm what you need', 'The team explains the EJARI support available and the documents required.'], ['Agree next steps', 'Proceed directly with Xavier once the details are clear.']],
+    stepPhotos: ['150', '191', '192'],
     ctaH: 'Need EJARI for your office?', ctaP: 'Speak with our team about your office and registration requirements.', ctaLabel: 'Request a consultation',
     faqs: [
       { q: 'What is EJARI?', a: 'EJARI is the system used in Dubai to register tenancy contracts with the real estate regulator. A registered contract is the official record of a tenancy.' },
@@ -73,7 +82,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     ]
   },
   corporate: {
-    label: 'Corporate administration', flip: true, side: 'right', areas: 'sticky', steps: 'numbered',
+    label: 'Corporate administration', flip: true, side: 'right', areas: 'sticky', steps: 'stack',
     tones: T(['mute', 'white', 'soft', 'warm', 'white', 'mute', 'white', 'blush', 'warm', 'deep']),
     introH: 'Administrative support for running your company.',
     intro: ['Corporate services cover the administrative side of operating a business: the routine paperwork, records and coordination that sit behind day-to-day work.', 'Xavier advertises corporate services as part of its business support. The team can discuss your corporate administration needs and explain which support is available.'],
@@ -82,15 +91,17 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     purpose: 'Administrative tasks take time away from customers and growth. Discussing them with the business centre that already provides your workspace can keep office and administration in one place.',
     areasH: 'Areas to discuss with our team.',
     items: [
-      { t: 'Corporate administration', d: 'Talk through recurring administrative tasks you would like help with.', i: SERVICE_ICONS.briefcase },
-      { t: 'Business support', d: 'Ask about support available alongside your office.', i: SERVICE_ICONS.chat },
-      { t: 'Documentation', d: 'Discuss the company paperwork you need to prepare or maintain.', i: SERVICE_ICONS.doc },
-      { t: 'Coordination with other services', d: 'Combine corporate support with PRO, EJARI or business setup enquiries.', i: SERVICE_ICONS.link }
+      { t: 'Corporate administration', d: 'Talk through recurring administrative tasks you would like help with.', i: SERVICE_ICONS.briefcase, p: '151' },
+      { t: 'Business support', d: 'Ask about support available alongside your office.', i: SERVICE_ICONS.chat, p: '152' },
+      { t: 'Documentation', d: 'Discuss the company paperwork you need to prepare or maintain.', i: SERVICE_ICONS.doc, p: '082' },
+      { t: 'Coordination with other services', d: 'Combine corporate support with PRO, EJARI or business setup enquiries.', i: SERVICE_ICONS.link, p: '154' }
     ],
     suitedH: 'Who this service is for.',
     suited: ['Established companies with ongoing administration', 'Growing teams without a dedicated administrator', 'Business owners managing several responsibilities', 'Companies using a Xavier office or meeting rooms'],
+    suitedPhoto: '150',
     stepsH: 'From first conversation to agreed support.',
     stepList: [['Describe your needs', 'Tell us which administrative tasks you want help with.'], ['Review the options', 'The team explains which corporate services are available.'], ['Agree the support', 'Confirm scope and arrangements directly with Xavier.']],
+    stepPhotos: ['190', '193', '194'],
     ctaH: 'Discuss your corporate support needs.', ctaP: 'Share what your company needs and the team will explain how Xavier can help.', ctaLabel: 'Speak with our team',
     faqs: [
       { q: 'What do corporate services include?', a: 'The term generally covers company administration and business support. Ask Xavier which specific services are currently available.' },
@@ -109,15 +120,17 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     purpose: 'Government procedures often involve specific documents, formats and visits. Businesses use PRO support so that this work is handled by people who deal with it regularly.',
     areasH: 'Where PRO support can help.',
     items: [
-      { t: 'Document preparation', d: 'Ask about help preparing documents for submission.', i: SERVICE_ICONS.pen },
-      { t: 'Applications and renewals', d: 'Discuss applications or renewals your company needs to make.', i: SERVICE_ICONS.refresh },
-      { t: 'Follow-up', d: 'Find out how progress on a submission is tracked and reported.', i: SERVICE_ICONS.track },
-      { t: 'Administrative support', d: 'Raise related administrative tasks with the same team.', i: SERVICE_ICONS.briefcase }
+      { t: 'Document preparation', d: 'Ask about help preparing documents for submission.', i: SERVICE_ICONS.pen, p: '191' },
+      { t: 'Applications and renewals', d: 'Discuss applications or renewals your company needs to make.', i: SERVICE_ICONS.refresh, p: '203' },
+      { t: 'Follow-up', d: 'Find out how progress on a submission is tracked and reported.', i: SERVICE_ICONS.track, p: '190' },
+      { t: 'Administrative support', d: 'Raise related administrative tasks with the same team.', i: SERVICE_ICONS.briefcase, p: '202' }
     ],
     suitedH: 'Who this service is for.',
     suited: ['Companies without an in-house PRO', 'New businesses unfamiliar with local procedures', 'Teams with recurring renewals to manage', 'Owners who want one point of contact for paperwork'],
+    suitedPhoto: '152',
     stepsH: 'Three steps to hand over your paperwork.',
     stepList: [['Tell us what needs processing', 'Describe the application, renewal or document involved.'], ['Check the requirements', 'The team confirms whether they can assist and what you need to provide.'], ['Hand over and follow up', 'Agree how progress will be reported.']],
+    stepPhotos: ['195', '196', '197'],
     ctaH: 'Have paperwork that needs handling?', ctaP: 'Tell us what you need processed and the team will explain the support available.', ctaLabel: 'Get assistance',
     faqs: [
       { q: 'What does PRO stand for?', a: "PRO stands for Public Relations Officer. In the UAE the term describes the role that handles a company's government-related paperwork." },
@@ -127,7 +140,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     ]
   },
   'business-setup': {
-    label: 'Company formation', flip: true, side: 'left', areas: 'list', steps: 'scroll',
+    label: 'Company formation', flip: true, side: 'left', areas: 'list', steps: 'rail',
     tones: T(['blush', 'white', 'mute', 'white', 'warm', 'soft', 'white', 'warm', 'white', 'deep']),
     introH: 'Starting a business in Dubai.',
     intro: ['Setting up a company in Dubai involves several decisions, including the business activity, the legal structure and whether to operate on the mainland or in a free zone. A business address is usually part of the process.', 'Xavier advertises business setup assistance together with its workspaces. The team can discuss where you are in the process and what support is available.'],
@@ -136,15 +149,17 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     purpose: 'Founders often arrange their company formation and their first office at the same time. Raising both with Xavier lets you plan your workspace alongside your setup.',
     areasH: 'What to raise with our team.',
     items: [
-      { t: 'Getting started', d: 'Talk through your plans and what you need to decide first.', i: SERVICE_ICONS.chat },
-      { t: 'Business address', d: 'Ask about office options that could support your setup.', i: SERVICE_ICONS.building },
-      { t: 'Licence-related paperwork', d: 'Discuss the assistance available with the setup paperwork.', i: SERVICE_ICONS.docCheck },
-      { t: 'After setup', d: 'Ask about EJARI, PRO and corporate support once your company is running.', i: SERVICE_ICONS.layers }
+      { t: 'Getting started', d: 'Talk through your plans and what you need to decide first.', i: SERVICE_ICONS.chat, p: '190' },
+      { t: 'Business address', d: 'Ask about office options that could support your setup.', i: SERVICE_ICONS.building, p: '157' },
+      { t: 'Licence-related paperwork', d: 'Discuss the assistance available with the setup paperwork.', i: SERVICE_ICONS.docCheck, p: '191' },
+      { t: 'After setup', d: 'Ask about EJARI, PRO and corporate support once your company is running.', i: SERVICE_ICONS.layers, p: '194' }
     ],
     suitedH: 'Who this service is for.',
     suited: ['Entrepreneurs starting a first company', 'Overseas businesses entering Dubai', 'Freelancers formalising their work', 'Existing companies opening a new entity'],
+    suitedPhoto: '154',
     stepsH: 'How to get started.',
     stepList: [['Share your plans', 'Tell us about your business and where you are in the process.'], ['Discuss your options', 'The team explains the setup assistance and office options available.'], ['Plan your next steps', 'Agree what Xavier will help with and what to prepare.']],
+    stepPhotos: ['198', '199', '200'],
     ctaH: 'Planning to start a business in Dubai?', ctaP: 'Speak with our team about setup assistance and a workspace to match.', ctaLabel: 'Discuss your requirements',
     faqs: [
       { q: 'What does business setup involve?', a: 'It generally includes choosing a business activity and legal structure, selecting a jurisdiction and applying for a licence. The exact steps depend on your business.' },
@@ -154,7 +169,7 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     ]
   },
   'trademark-registration': {
-    label: 'Brand protection', flip: false, side: 'left', areas: 'stack', steps: 'numbered',
+    label: 'Brand protection', flip: false, side: 'left', areas: 'stack', steps: 'panels',
     tones: T(['mute', 'warm', 'white', 'blush', 'white', 'warm', 'soft', 'white', 'mute', 'deep']),
     introH: 'Protecting your business name and logo.',
     intro: ['A trademark identifies your goods or services and distinguishes them from others. Registering it gives a business legal recognition of its brand in the country of registration.', 'Xavier advertises trademark registration support. Contact the team to discuss the name or logo you want to protect and how they can help.'],
@@ -163,15 +178,17 @@ export const SERVICE_PAGES: Record<string, ServicePage> = {
     purpose: 'Names and logos gain value as a business grows. Many companies look into registration early, when they choose a trade name or launch a new product.',
     areasH: 'What you can ask us about.',
     items: [
-      { t: 'Names and logos', d: 'Discuss the brand elements you want to register.', i: SERVICE_ICONS.tag },
-      { t: 'Application support', d: 'Ask about help preparing and submitting an application.', i: SERVICE_ICONS.pen },
-      { t: 'Existing brands', d: 'Raise questions about a brand you already use.', i: SERVICE_ICONS.shield },
-      { t: 'Related services', d: 'Combine with business setup when you are forming a company.', i: SERVICE_ICONS.link }
+      { t: 'Names and logos', d: 'Discuss the brand elements you want to register.', i: SERVICE_ICONS.tag, p: '199' },
+      { t: 'Application support', d: 'Ask about help preparing and submitting an application.', i: SERVICE_ICONS.pen, p: '196' },
+      { t: 'Existing brands', d: 'Raise questions about a brand you already use.', i: SERVICE_ICONS.shield, p: '195' },
+      { t: 'Related services', d: 'Combine with business setup when you are forming a company.', i: SERVICE_ICONS.link, p: '192' }
     ],
     suitedH: 'Who this service is for.',
     suited: ['New companies choosing a trade name', 'Businesses launching a product or service', 'Established brands not yet registered', 'Companies expanding into the UAE'],
+    suitedPhoto: '151',
     stepsH: 'Three steps to begin.',
     stepList: [['Tell us about your brand', 'Share the name or logo you want to protect.'], ['Understand the support', 'The team explains how they can assist with an application.'], ['Decide how to proceed', 'Confirm scope and next steps with Xavier.']],
+    stepPhotos: ['201', '202', '203'],
     ctaH: 'Ready to protect your brand?', ctaP: 'Contact the team to discuss trademark registration support.', ctaLabel: 'Request a consultation',
     faqs: [
       { q: 'What can be registered as a trademark?', a: 'Typically names, logos and other signs that distinguish your goods or services. What qualifies is decided by the trademark authority.' },

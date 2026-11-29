@@ -158,13 +158,67 @@ test.describe('scroll-driven sections (desktop)', () => {
   test('timeline progress fills as the section scrolls into view', async ({ page }) => {
     await page.goto('/services/pro');
     await motionReady(page);
-    const el = page.locator('[data-track="view"]');
+    const el = page.locator('[data-process="timeline"] ol');
     await el.scrollIntoViewIfNeeded();
     await el.evaluate((n) => window.scrollTo(0, n.getBoundingClientRect().top + window.scrollY - 200));
     await page.waitForTimeout(250);
     const p = Number(await el.evaluate((n) => (n as HTMLElement).style.getPropertyValue('--p')));
     expect(p).toBeGreaterThan(0.3);
     expect(p).toBeLessThanOrEqual(1);
+    // Each row is scrubbed by its own progress and shows a photograph.
+    const rows = el.locator('li[data-track="view"]');
+    await expect(rows).toHaveCount(3);
+    await expect(rows.locator('img')).toHaveCount(3);
+    expect(Number(await rows.first().evaluate((n) => (n as HTMLElement).style.getPropertyValue('--p')))).toBeGreaterThan(0);
+  });
+
+  test('process rail moves sideways with scroll and highlights the step in view', async ({ page }) => {
+    await page.goto('/services/business-setup');
+    await motionReady(page);
+    const track = '[data-process="rail"] [data-track="1"]';
+    await expect.poll(() => page.evaluate((sel) => (document.querySelector(sel) as HTMLElement).style.minHeight, track)).toContain('100vh');
+    const cards = page.locator('[data-process="rail"] .pr-rcard');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.locator('img')).toHaveCount(3);
+    for (const [p, index] of [[0, 0], [0.5, 1], [1, 2]] as const) {
+      await scrollTrackTo(page, track, p);
+      await expect(cards.nth(index)).toHaveAttribute('data-on', '');
+      await expect(page.locator('[data-process="rail"] .pr-rcard[data-on]')).toHaveCount(1);
+    }
+    expect(await page.locator('[data-process="rail"] ol').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)).toBeLessThan(-300);
+    await page.locator('[data-process="rail"]').getByRole('link', { name: 'Get assistance' }).click();
+    await expect(page).toHaveURL(/\/find-a-space\?space=business-setup$/);
+  });
+
+  test('process cards stack and the covered card eases back', async ({ page }) => {
+    await page.goto('/services/corporate');
+    await motionReady(page);
+    const cards = page.locator('[data-process="stack"] .pr-scard');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.locator('img')).toHaveCount(3);
+    await expect(cards.first()).toHaveCSS('position', 'sticky');
+    await cards.nth(2).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 148));
+    await page.waitForTimeout(250);
+    expect(await cards.evaluateAll((els) => els.map((el) => Number((el as HTMLElement).style.getPropertyValue('--c')) > 0.5))).toEqual([true, true, false]);
+  });
+
+  test('process panels open one step at a time and scroll to a clicked step', async ({ page }) => {
+    await page.goto('/services/trademark-registration');
+    await motionReady(page);
+    const track = '[data-process="panels"] [data-track="1"]';
+    const panels = page.locator('[data-process="panels"] .pr-panel');
+    await expect(panels).toHaveCount(3);
+    await expect(panels.locator('img')).toHaveCount(3);
+    for (const [p, index] of [[0.1, 0], [0.5, 1], [0.9, 2]] as const) {
+      await scrollTrackTo(page, track, p);
+      await expect(panels.nth(index)).toHaveAttribute('data-on', '');
+      await expect(page.locator('[data-process="panels"] .pr-panel[data-on]')).toHaveCount(1);
+    }
+    await page.waitForTimeout(1000);
+    const widths = await panels.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+    expect(widths[2]).toBeGreaterThan(widths[0] * 2.5);
+    await panels.nth(0).locator('button').click();
+    await expect(panels.nth(0)).toHaveAttribute('data-on', '');
   });
 });
 
@@ -219,10 +273,10 @@ test.describe('timed and click interactions', () => {
     await page.goto('/');
     const hero = page.locator('[data-hero-rotator]');
     await expect(hero).toHaveAttribute('data-active', '0');
-    await expect(hero.locator('img')).toHaveCount(3);
+    await expect(hero.locator('img')).toHaveCount(6);
     await expect(hero).toHaveAttribute('data-active', '1', { timeout: 7000 });
     const opacities = await hero.locator('img').evaluateAll((imgs) => imgs.map((i) => (i as HTMLElement).style.opacity));
-    expect(opacities).toEqual(['0', '1', '0']);
+    expect(opacities).toEqual(['0', '1', '0', '0', '0', '0']);
     await expect(hero).toHaveAttribute('data-active', '2', { timeout: 7000 });
   });
 
@@ -400,7 +454,7 @@ test.describe('mobile layouts for scroll-driven sections', () => {
     expect(await scroller.evaluate((el) => el.scrollLeft)).toBeGreaterThan(300);
     await expect(page.locator('section[data-tone="blush"] img:visible')).toHaveCount(3);
 
-    await page.goto('/services/business-setup');
+    await page.goto('/services/ejari');
     await motionReady(page);
     const tabs = page.locator('section[data-flow] [role="tab"]');
     await tabs.nth(1).scrollIntoViewIfNeeded();

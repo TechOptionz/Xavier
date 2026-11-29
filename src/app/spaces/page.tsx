@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { Amenities } from '@/components/sections/Amenities';
 import { FaqList } from '@/components/sections/FaqList';
 import { PageHero } from '@/components/sections/PageHero';
 import { ChevronIcon, PrimaryButton, TextLink } from '@/components/ui/Buttons';
 import { Badge, Eyebrow, TickIcon } from '@/components/ui/Labels';
 import { Pic } from '@/components/ui/Pic';
 import type { PicSpec } from '@/components/ui/Pic';
-import { AMENITIES, OTHER_SPACES, SPACES, pad2 } from '@/data/site';
+import { OTHER_SPACES, SPACES, pad2 } from '@/data/site';
 import { pageMetadata } from '@/lib/seo';
 import { sx } from '@/lib/sx';
 
@@ -82,23 +83,7 @@ export default function SpacesPage() {
         </div>
       </section>
 
-      <section data-tone="mute" style={sx('background:var(--s-bg);padding:0 var(--gut)')}>
-        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:var(--sec) var(--pad);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:flex;flex-direction:column;gap:var(--stack)')}>
-          <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg)')}>
-            <Badge edge="line">Amenities</Badge>
-            <h2 data-reveal="words" style={sx('margin:0;max-width:640px;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;color:var(--s-fg);text-wrap:balance')}>Everything you need for a productive workday.</h2>
-          </div>
-          <div style={sx('display:grid;grid-template-columns:var(--c3);gap:16px')}>
-            {AMENITIES.map((a, i) => (
-              <div key={a.name} data-reveal="rise" data-delay={200 + i * 100} style={sx('background:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;min-height:calc(150px * var(--mh));min-width:0')}>
-                <span style={sx('font-size:var(--tlg);font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#1B1117')}>{a.name}</span>
-                <span style={sx('font-size:var(--bsm);line-height:1.4;color:#60565C')}>{a.copy}</span>
-              </div>
-            ))}
-          </div>
-          <p data-reveal="fade" data-delay="400" style={sx('margin:0;max-width:520px;font-size:var(--bsm);line-height:1.4;color:var(--s-sub)')}>Facilities can vary by centre. Confirm what is available at your chosen centre, including office access hours.</p>
-        </div>
-      </section>
+      <Amenities tone="mute" note="Facilities can vary by centre. Confirm what is available at your chosen centre, including office access hours." />
 
       <section data-tone="blush" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
         <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:var(--faqcols);gap:var(--stack) 64px;align-items:start')}>

@@ -22,7 +22,7 @@ export function Footer() {
           <div aria-hidden="true" style={sx('height:4px;background:linear-gradient(90deg,#58CBC0 0 72%,#F3385F 72% 100%)')} />
           <div style={sx('padding:clamp(28px,5vw,60px) clamp(20px,5.5vw,80px);display:flex;flex-wrap:wrap;gap:40px 48px')}>
             <Link href="/" aria-label="Xavier Business Centre, home" style={sx('flex:1 1 160px;display:block')}>
-              <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={720} height={183} sizes="180px" quality={90} style={sx('width:var(--logowf);height:auto;display:block')} />
+              <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={1016} height={260} unoptimized style={sx('width:var(--logowf);height:auto;display:block')} />
             </Link>
             <nav aria-label="Footer" style={sx('flex:4 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:36px 24px')}>
               <div style={sx(COL)}>

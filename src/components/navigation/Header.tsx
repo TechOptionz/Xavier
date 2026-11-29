@@ -118,7 +118,7 @@ export function Header() {
       <header ref={headerRef} data-tone="white" style={sx('position:fixed;top:0;left:0;right:0;z-index:50;background:var(--s-bg);border-bottom:1px solid var(--s-line);padding:0 var(--gut);transition:transform .3s cubic-bezier(.44,0,.56,1)')}>
         <div style={sx('max-width:var(--maxw);margin:0 auto;height:84px;padding:0 var(--pad);display:flex;align-items:center;gap:32px;border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
           <Link href="/" aria-label="Xavier Business Centre, home" style={sx('display:flex;flex:none')}>
-            <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={720} height={183} sizes="180px" quality={90} preload style={sx('width:var(--logow);height:auto;display:block')} />
+            <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={1016} height={260} unoptimized preload style={sx('width:var(--logow);height:auto;display:block')} />
           </Link>
           <nav aria-label="Primary" onKeyDown={onNavKey} style={sx('display:var(--ddesk);align-items:center;gap:10px;flex:1;min-width:0')}>
             <Link href="/spaces" className="hv-nav" style={sx(NAV_LINK)}>Spaces</Link>
@@ -179,7 +179,7 @@ export function Header() {
             <Link href="/find-a-space" onClick={closeMobile} style={sx('display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;background:#F3385F;color:var(--on-crimson);font-size:15px;font-weight:600')}>Find a space</Link>
             <Link href="/find-a-space?intent=tour" onClick={closeMobile} style={sx('display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;border:1px solid var(--s-out);color:var(--s-out);font-size:15px;font-weight:500')}>Book a tour</Link>
           </div>
-          <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={720} height={183} sizes="180px" quality={90} style={sx('width:140px;height:auto;display:block;margin:40px 0 0')} />
+          <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={1016} height={260} unoptimized style={sx('width:168px;height:auto;display:block;margin:40px 0 0')} />
         </div>
       ) : null}
     </>

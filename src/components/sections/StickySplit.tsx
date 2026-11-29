@@ -38,9 +38,9 @@ export function StickySplit({ tone = 'white', side = 'left', label, heading, bod
         </div>
         <div style={sx('display:flex;flex-direction:column;gap:var(--stack);min-width:0')}>
           {items.map((it, i) => (
-            <figure key={it.t} style={sx('margin:0;display:flex;flex-direction:column;gap:16px')}>
+            <figure key={it.t} style={sx('margin:0;display:flex;flex-direction:column;gap:16px;min-width:0')}>
               <div data-reveal="block" data-delay="100" style={sx(`background:#E0F3EF;overflow:hidden;position:relative;aspect-ratio:${it.ar};max-width:${it.mw ?? 'none'};border-radius:16px;display:flex;align-items:flex-end`)}>
-                <Pic {...it.pic} sizes="(max-width: 759px) 100vw, 560px" />
+                <Pic {...it.pic} sizes="(max-width: 759px) 100vw, 720px" />
               </div>
               <figcaption style={sx('display:flex;gap:16px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--s-line)')}>
                 <span style={sx('flex:none;padding-top:4px;font-size:var(--cap);font-weight:500;color:var(--s-sub)')}>{pad2(i)}</span>

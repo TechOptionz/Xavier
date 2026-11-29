@@ -81,7 +81,7 @@ export function HScroll({ kind, tone = 'warm', label, heading, cta, ctaHref = '/
               {items.map((c, i) => (
                 <article key={c.href} style={sx(`flex:none;width:${cardW};display:flex;flex-direction:column;gap:16px;scroll-snap-align:start`)}>
                   <Link href={c.href} aria-label={c.title} tabIndex={-1} style={sx(`background:#E0F3EF;overflow:hidden;position:relative;height:${photoH};border-radius:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px`)}>
-                    <Pic {...c.pic} sizes="(max-width: 759px) 280px, 480px" />
+                    <Pic {...c.pic} sizes="(max-width: 759px) 390px, 640px" />
                   </Link>
                   <div style={sx('display:flex;gap:16px;align-items:flex-start')}>
                     <span style={sx('flex:none;padding-top:5px;font-size:var(--cap);font-weight:500;color:var(--s-sub)')}>{pad2(i)}</span>

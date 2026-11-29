@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LocGrid } from '@/components/locations/LocGrid';
 import { EnquiryBand } from '@/components/sections/EnquiryBand';
 import { PageHero } from '@/components/sections/PageHero';
-import { StickySplit } from '@/components/sections/StickySplit';
-import type { StickyItem } from '@/components/sections/StickySplit';
-import { ChevronIcon, TextLink } from '@/components/ui/Buttons';
+import { SpaceCards } from '@/components/sections/StaggerCards';
+import { FacilityFlow } from '@/components/locations/FacilityFlow';
+import type { Facility } from '@/components/locations/FacilityFlow';
+import { TextLink } from '@/components/ui/Buttons';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { Badge } from '@/components/ui/Labels';
-import { ICONS } from '@/components/ui/Pic';
-import { AMENITIES, LOCATIONS, SITE, SPACES } from '@/data/site';
+import { Pic } from '@/components/ui/Pic';
+import type { PicSpec } from '@/components/ui/Pic';
+import { AMENITIES, LOCATIONS, SITE } from '@/data/site';
 import { breadcrumbJsonLd, locationJsonLd, pageMetadata } from '@/lib/seo';
 import { sx } from '@/lib/sx';
 
@@ -28,7 +29,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 // Hero photographs too small for the full-height frame use the compact 3:2 frame.
 const COMPACT_HERO = ['alsaqar-business-tower', 'ibn-battuta-gate', 'al-mashriq'];
-const ROW = 'display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px 0;border-bottom:1px solid rgba(25,81,94,.14)';
+// Stock photograph per facility (illustrative, not Xavier premises), keyed by amenity icon.
+const FACILITY_PHOTOS: Record<string, PicSpec> = {
+  desks: { file: '150', pos: '50% 55%' },
+  meeting: { file: '154', pos: '50% 55%' },
+  cup: { file: '158', pos: '60% 50%' },
+  printer: { file: '159', pos: '30% 50%' },
+  clean: { file: '160', pos: '50% 40%' },
+  parking: { file: '161', pos: '50% 50%' },
+};
+const ROW ='display:flex;flex-wrap:wrap;gap:4px 24px;padding:18px 0;border-bottom:1px solid rgba(25,81,94,.14)';
 const KEY = 'flex:0 0 110px;font-size:var(--blg);font-weight:500;letter-spacing:-0.02em;color:#1B1117';
 const VAL_LINK = 'flex:1 1 220px;font-size:var(--blg);color:#19515E';
 
@@ -38,10 +48,10 @@ export default async function LocationPage({ params }: Params) {
   if (!l) notFound();
 
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.address}, Dubai`)}`;
-  const facilities: StickyItem[] = [
+  const facilities: Facility[] = [
     { t: 'Furnished offices', d: 'Small, medium and large offices to enquire about.', icon: 'desks' },
     ...AMENITIES.slice(1).map((a) => ({ t: a.name, d: a.copy, icon: a.icon })),
-  ].map(({ icon, ...it }) => ({ ...it, pic: { icon }, ar: '16/6' }));
+  ].map(({ icon, ...it }) => ({ ...it, pic: FACILITY_PHOTOS[icon] ?? { icon } }));
 
   return (
     <>
@@ -65,7 +75,9 @@ export default async function LocationPage({ params }: Params) {
             <p data-reveal="fade" data-delay="500" style={sx('margin:0;max-width:440px;font-size:var(--bsm);line-height:1.4;color:#60565C')}>Contact details are shared across Xavier&apos;s centres. Opening hours and directions are confirmed when you arrange a visit.</p>
           </div>
           <div data-reveal="fade" data-delay="200" style={sx('border-radius:12px;background:#E0F3EF;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0')}>
-            <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#19515E" strokeWidth="1.5" strokeLinejoin="round"><path d={ICONS.pin} /></svg>
+            <span style={sx('display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#C4E6E1;margin-bottom:6px')}>
+              <Pic file="155" pos="50% 60%" sizes="(max-width: 759px) 100vw, 640px" />
+            </span>
             <span style={sx('font-size:var(--h4);font-weight:400;line-height:1.2;letter-spacing:-0.02em;color:#1B1117')}>{l.name}</span>
             <span style={sx('font-size:var(--blg);font-weight:300;line-height:1.45;color:#212529')}>{l.address}, Dubai</span>
             <TextLink href={mapsHref} color="#19515E">Open in Maps</TextLink>
@@ -74,33 +86,23 @@ export default async function LocationPage({ params }: Params) {
         </div>
       </section>
 
-      <section data-tone="mute" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut);overflow:hidden')}>
+      <section data-tone="mute" data-track="view" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut);overflow:hidden')}>
         <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;gap:var(--stack)')}>
           <div style={sx('display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--hg)')}>
             <Badge variant="dark">Workspace options</Badge>
             <h2 data-reveal="words" style={sx('margin:0;max-width:640px;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;color:#1B1117;text-wrap:balance')}>Enquire about a space at this location.</h2>
             <p data-reveal="fade" data-delay="400" style={sx('margin:0;max-width:480px;font-size:var(--blg);font-weight:300;line-height:1.4;letter-spacing:-0.02em;color:#212529')}>Availability varies by centre. Tell us what you need and the team will confirm the options here.</p>
           </div>
-          <div style={sx('width:100%;display:grid;grid-template-columns:var(--c4);gap:24px;align-items:start')}>
-            {SPACES.map((s, i) => (
-              <Link key={s.slug} data-link="1" data-reveal="tall" data-delay={400 + i * 100} href={`/find-a-space?location=${l.slug}&space=${s.slug}`} className="hv-card" style={sx(`margin-top:var(--o${i + 1});min-height:calc(200px * var(--mh));padding:28px 24px;border-radius:12px;background:#fff;border:1px solid rgba(25,81,94,.14);display:flex;flex-direction:column;gap:8px;color:#1B1117;transition:border-color .35s;min-width:0`)}>
-                <span style={sx('font-size:var(--tlg);font-weight:500;line-height:1.2;letter-spacing:-0.02em')}>{s.name}</span>
-                <span style={sx('font-size:var(--bsm);line-height:1.4;color:#60565C')}>{s.copy}</span>
-                <span style={sx('margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;gap:6px;font-size:var(--btn);font-weight:500;color:#19515E')}>Enquire<ChevronIcon /></span>
-              </Link>
-            ))}
-          </div>
+          <SpaceCards href={(s) => `/find-a-space?location=${l.slug}&space=${s.slug}`} />
         </div>
       </section>
 
-      <StickySplit
+      <FacilityFlow
         tone="soft"
-        side="right"
         label="At this centre"
         // The approved design renders this heading without the centre name (see VISUAL_COMPARISON_REPORT.md).
         heading="Workspace and facilities."
-        body="Xavier advertises furnished offices and shared facilities across its business centres."
-        note="Facilities can vary by centre. Confirm what is available here when you arrange a visit."
+        note="Photographs are illustrative. Facilities can vary by centre, so confirm what is available here when you arrange a visit."
         cta="Book a tour"
         ctaHref={`/find-a-space?intent=tour&location=${l.slug}`}
         items={facilities}

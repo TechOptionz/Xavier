@@ -20,7 +20,7 @@ const CARD = 'position:relative;overflow:hidden;min-width:0;min-height:calc(230p
 const TILE = 'flex:none;width:56px;height:56px;border-radius:14px;background:#19515E;color:#58CBC0;display:flex;align-items:center;justify-content:center;transition:background .35s,color .35s,transform .35s';
 
 /** Amenities: heading row above a grid of icon cards, one per amenity. */
-export function Amenities({ tone = 'mute', heading = 'Everything you need for a productive workday.' }: { tone?: Tone; heading?: string }) {
+export function Amenities({ tone = 'mute', heading = 'Everything you need for a productive workday.', note = 'Facilities can vary by centre. Confirm what is available at your chosen centre.' }: { tone?: Tone; heading?: string; note?: string }) {
   return (
     <section data-tone={tone} style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
       <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
@@ -47,7 +47,7 @@ export function Amenities({ tone = 'mute', heading = 'Everything you need for a 
             );
           })}
         </div>
-        <p data-reveal="fade" data-delay="400" style={sx('margin:0;font-size:var(--bsm);line-height:1.4;color:#60565C;max-width:480px')}>Facilities can vary by centre. Confirm what is available at your chosen centre.</p>
+        <p data-reveal="fade" data-delay="400" style={sx('margin:0;font-size:var(--bsm);line-height:1.4;color:#60565C;max-width:480px')}>{note}</p>
       </div>
     </section>
   );

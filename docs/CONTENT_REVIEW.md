@@ -58,3 +58,7 @@ Everything else is the export's copy, character for character.
 - **Photography**: 17 photographs, most 370–770px wide. Larger originals would let the "inset" frames (reception,
   private office, meeting room) fill their frames. Large offices, all five services and the location facility
   tiles use pictograms because no approved photograph exists.
+- **Service process photographs**: the "Process" section of each service page shows one photograph per step
+  (`190`–`203` in `src/data/images.ts`, plus `150`). These are illustrative stock photographs under the Pexels
+  License and show neither Xavier premises nor Xavier staff. Replace them with approved photography when available
+  (`stepPhotos` in `src/data/services.ts`).

@@ -8,23 +8,16 @@ import { FaqList } from '@/components/sections/FaqList';
 import { HeroRotator } from '@/components/sections/HeroRotator';
 import { HomeSteps } from '@/components/sections/HomeSteps';
 import { HScroll } from '@/components/sections/HScroll';
-import { ArrowIcon, ChevronIcon, OutlineButton, PrimaryButton } from '@/components/ui/Buttons';
+import { SpaceCards } from '@/components/sections/StaggerCards';
+import { ChevronIcon, OutlineButton, PrimaryButton } from '@/components/ui/Buttons';
 import { Badge, Eyebrow } from '@/components/ui/Labels';
 import { Pic } from '@/components/ui/Pic';
-import type { PicSpec } from '@/components/ui/Pic';
-import { SPACES } from '@/data/site';
 import { sx } from '@/lib/sx';
 
 const STAT = 'display:flex;flex-direction:column;gap:6px;padding:0 20px 0 0;min-width:0';
 const STAT_NUM = 'font-size:var(--h3);font-weight:400;line-height:1;letter-spacing:-0.02em;color:#19515E';
 const STAT_LABEL = 'font-size:var(--bsm);line-height:1.3;color:var(--s-sub)';
 const H2 = 'margin:0;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;text-wrap:balance';
-
-// Photograph (or pictogram, where no approved photograph exists) for each space card, in order.
-const SPACE_PICS: PicSpec[] = [{ pid: 'home-05' }, { pid: 'home-06' }, { icon: 'desks' }, { pid: 'home-08', pos: '50% 45%', ar: '278/156' }];
-
-// Scroll-drift depth per card (multiplies the .sp-col travel), so the row settles at different speeds.
-const SPACE_DRIFT = [1, 2.2, 0.5, 1.6];
 
 export default function HomePage() {
   return (
@@ -67,27 +60,7 @@ export default function HomePage() {
             <Badge>Our spaces</Badge>
             <h2 data-reveal="words" style={sx(`${H2};max-width:640px;color:#1B1117`)}>A workspace for every stage of your business.</h2>
           </div>
-          <div style={sx('width:100%;display:grid;grid-template-columns:var(--c4);gap:24px;align-items:start')}>
-            {SPACES.map((s, i) => (
-              // The column carries the stagger offset and the scroll drift (.sp-col reads --p from the
-              // section track); the link inside keeps the reveal, so the two transforms never collide.
-              <div key={s.slug} className="sp-col" style={sx(`margin-top:var(--o${i + 1});--k:${SPACE_DRIFT[i]};min-width:0`)}>
-                <Link data-reveal="tall" data-delay={400 + i * 100} href="/spaces" className="sp-card" style={sx('height:100%;padding:10px;border-radius:16px;background:#fff;border:1px solid rgba(25,81,94,.14);display:flex;flex-direction:column;color:#1B1117')}>
-                  <span className="sp-media" style={sx('display:block;position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#E0F3EF')}>
-                    <Pic {...SPACE_PICS[i]} sizes="(max-width: 759px) 100vw, (max-width: 1199px) 50vw, 340px" />
-                    <span aria-hidden="true" style={sx('position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.92);font-size:var(--cap);font-weight:500;line-height:1;letter-spacing:.02em;color:#19515E')}>{String(i + 1).padStart(2, '0')}</span>
-                  </span>
-                  <span style={sx('display:flex;flex-direction:column;gap:8px;padding:18px 12px 16px')}>
-                    <span style={sx('display:flex;align-items:center;justify-content:space-between;gap:12px')}>
-                      <span style={sx('font-size:var(--tlg);font-weight:500;line-height:1.2;letter-spacing:-0.02em')}>{s.name}</span>
-                      <span aria-hidden="true" className="sp-go" style={sx('flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(25,81,94,.24);display:flex;align-items:center;justify-content:center;color:#19515E')}><ArrowIcon /></span>
-                    </span>
-                    <span style={sx('font-size:var(--bsm);line-height:1.4;color:#60565C;text-wrap:pretty')}>{s.copy}</span>
-                  </span>
-                </Link>
-              </div>
-            ))}
-          </div>
+          <SpaceCards href={() => '/spaces'} />
           <PrimaryButton href="/spaces" size="sm" data-reveal="up" data-delay="400">Explore our spaces</PrimaryButton>
         </div>
       </section>

@@ -6,15 +6,15 @@ import { HERO_IMAGE_QUALITY, resolvePhoto } from '@/components/ui/Pic';
 import { getMotion } from '@/lib/motion';
 import { sx } from '@/lib/sx';
 
-const SEQUENCE = ['home-01', 'home-02', 'home-03'];
-const INTERVAL_MS = 5000;
+const SEQUENCE = ['home-01', 'home-02', 'home-03', 'home-04', 'home-04b', 'home-04c'];
+const INTERVAL_MS = 3000;
 
-/** Home hero photograph. Cross-fades through the approved three-image sequence every five seconds
+/** Home hero photograph. Cross-fades through the six-image workspace sequence every three seconds
  *  while the hero is on screen; holds on the first image with reduced motion. */
 export function HeroRotator() {
   const frameRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  // Only the first photograph is in the server HTML. The other two are added once the page has
+  // Only the first photograph is in the server HTML. The others are added once the page has
   // loaded, so they never compete with the first (the largest contentful paint) for bandwidth.
   const [rest, setRest] = useState(false);
   const restRef = useRef(false);
@@ -55,7 +55,7 @@ export function HeroRotator() {
             fetchPriority={i === 0 ? 'high' : undefined}
             loading={i === 0 ? undefined : 'eager'}
             aria-hidden={i !== active}
-            style={sx(`object-fit:cover;object-position:${p.pos};opacity:${i === active ? 1 : 0};transition:opacity .9s cubic-bezier(.22,1,.36,1);display:block`)}
+            style={sx(`object-fit:cover;object-position:${p.pos};opacity:${i === active ? 1 : 0};transition:opacity .7s cubic-bezier(.22,1,.36,1);display:block`)}
           />
         );
       })}

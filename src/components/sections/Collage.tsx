@@ -26,8 +26,8 @@ const SLOTS: Record<Slot, { left: string; top: string; w: string; h: string }> =
 };
 // Each photograph (file id, focal point) and its slot in stages 1, 2 and 3 (null = hidden in that stage).
 const PLAN: Array<[string, string, [Slot | null, Slot | null, Slot | null]]> = [
-  ['010', '50% 55%', ['TL', null, 'BR']], ['152', '50% 40%', ['TR', 'BL', null]], ['063', '50% 50%', ['BL', null, 'TC']], ['021', '50% 60%', ['BR', null, null]], ['020', '50% 50%', ['BC', null, null]],
-  ['150', '40% 50%', [null, 'TL', null]], ['154', '50% 50%', [null, 'TR', 'BL']], ['156', '50% 40%', [null, 'BR', 'TL']], ['140', '50% 50%', [null, 'TC', null]], ['022', '50% 45%', [null, 'BC', null]],
+  ['010', '50% 55%', ['TL', null, 'BR']], ['152', '50% 40%', ['TR', 'BL', null]], ['165', '50% 55%', ['BL', null, 'TC']], ['163', '55% 60%', ['BR', null, null]], ['167', '50% 55%', ['BC', null, null]],
+  ['150', '40% 50%', [null, 'TL', null]], ['154', '50% 50%', [null, 'TR', 'BL']], ['156', '50% 40%', [null, 'BR', 'TL']], ['169', '50% 55%', [null, 'TC', null]], ['171', '50% 55%', [null, 'BC', null]],
   ['155', '50% 45%', [null, null, 'TR']], ['151', '50% 50%', [null, null, 'BC']],
 ];
 const SPRING = 'cubic-bezier(.22,1,.36,1)';
