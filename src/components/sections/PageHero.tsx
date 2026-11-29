@@ -42,7 +42,7 @@ export function PageHero({ tone = 'soft', flip = false, badge, crumb, crumbHref 
 
   return (
     <section data-tone={tone} style={sx('background:var(--s-bg);padding:0 var(--gut)')}>
-      <div style={sx(`max-width:1280px;margin:0 auto;padding:var(--herot2) var(--pad) var(--herob2);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:grid;grid-template-columns:${hasMedia ? 'var(--split)' : 'minmax(0,1fr)'};gap:var(--stack) 64px;align-items:center`)}>
+      <div style={sx(`max-width:var(--maxw);margin:0 auto;padding:var(--herot2) var(--pad) var(--herob2);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:grid;grid-template-columns:${hasMedia ? 'var(--split)' : 'minmax(0,1fr)'};gap:var(--stack) 64px;align-items:center`)}>
         <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:28px;min-width:0;max-width:760px')}>
           <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:16px')}>
             <nav data-enter="fade" data-delay="100" aria-label="Breadcrumb" style={sx('display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:var(--cap);font-weight:500;color:var(--s-sub)')}>

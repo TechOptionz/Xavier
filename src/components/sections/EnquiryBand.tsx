@@ -30,7 +30,7 @@ export function EnquiryBand({ tone = 'soft', hero = false, badge = 'Enquire', ti
   const Sub = hero ? 'h2' : 'h3';
   return (
     <section data-tone={tone} id="enquire" style={sx('background:var(--s-bg);padding:0 var(--gut);scroll-margin-top:84px')}>
-      <div style={sx('max-width:1280px;margin:0 auto;padding:var(--sec) var(--pad);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
+      <div style={sx('max-width:var(--maxw);margin:0 auto;padding:var(--sec) var(--pad);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
         {hero ? <div style={sx('height:calc(var(--heroti) - var(--sec))')} /> : null}
         <div style={sx('display:grid;grid-template-columns:var(--bandcols);gap:var(--stack) var(--splitgap);align-items:start')}>
           <div style={sx('display:flex;flex-direction:column;gap:40px;min-width:0')}>

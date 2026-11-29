@@ -116,7 +116,7 @@ export function Header() {
   return (
     <>
       <header ref={headerRef} data-tone="white" style={sx('position:fixed;top:0;left:0;right:0;z-index:50;background:var(--s-bg);border-bottom:1px solid var(--s-line);padding:0 var(--gut);transition:transform .3s cubic-bezier(.44,0,.56,1)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;height:84px;padding:0 var(--pad);display:flex;align-items:center;gap:32px;border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;height:84px;padding:0 var(--pad);display:flex;align-items:center;gap:32px;border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
           <Link href="/" aria-label="Xavier Business Centre, home" style={sx('display:flex;flex:none')}>
             <Image src="/branding/xavier-logo-horizontal.png" alt="Xavier Business Centre" width={720} height={183} sizes="180px" quality={90} preload style={sx('width:var(--logow);height:auto;display:block')} />
           </Link>

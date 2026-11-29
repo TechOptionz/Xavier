@@ -14,7 +14,7 @@ import { sx } from '@/lib/sx';
 interface Card { title: string; desc: string; href: string; cta: string; pic: PicSpec }
 
 function cardsFor(kind: 'services' | 'locations' | 'gallery'): Card[] {
-  if (kind === 'services') return SERVICES.map((s) => ({ title: s.name, desc: s.copy, href: `/services/${s.slug}`, cta: 'View service', pic: { icon: s.slug } }));
+  if (kind === 'services') return SERVICES.map((s) => ({ title: s.name, desc: s.copy, href: `/services/${s.slug}`, cta: 'View service', pic: { file: s.photo } }));
   if (kind === 'locations') return LOCATIONS.map((l, i) => ({ title: l.name, desc: l.address, href: `/locations/${l.slug}`, cta: 'View location', pic: { pid: `locations-${pad2(i + 5)}` } }));
   return LOCATIONS.map((l, i) => ({ title: l.name, desc: '', href: `/locations/${l.slug}`, cta: 'View location', pic: { pid: `gallery-${12 + i}` } }));
 }
@@ -68,7 +68,7 @@ export function HScroll({ kind, tone = 'warm', label, heading, cta, ctaHref = '/
       <div ref={trackRef} data-track="1" style={sx('position:relative')}>
         <div style={sx('position:var(--stickpos);top:0;min-height:var(--stageh);display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,48px);padding:clamp(72px,11vh,104px) 0 clamp(32px,5vh,56px);overflow:hidden')}>
           <div style={sx('padding:0 var(--gut)')}>
-            <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px')}>
+            <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px')}>
               <div style={sx('flex:1 1 420px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-width:0')}>
                 <Eyebrow>{label}</Eyebrow>
                 <h2 data-reveal="words" style={sx('margin:0;max-width:640px;font-size:var(--h2);font-weight:400;line-height:1.12;letter-spacing:-0.03em;color:var(--s-fg);text-wrap:balance')}>{heading}</h2>
@@ -77,7 +77,7 @@ export function HScroll({ kind, tone = 'warm', label, heading, cta, ctaHref = '/
             </div>
           </div>
           <div ref={viewRef} style={sx('overflow-x:var(--hsov);overflow-y:hidden;scroll-snap-type:x proximity')}>
-            <div ref={rowRef} style={sx('display:flex;gap:20px;width:max-content;padding:0 calc(max((100vw - 1280px) / 2, var(--gut)) + var(--pad));transform:translate3d(calc(var(--pin) * var(--p, 0) * var(--dist, 0px) * -1),0,0);will-change:transform')}>
+            <div ref={rowRef} style={sx('display:flex;gap:20px;width:max-content;padding:0 calc(max((100vw - var(--maxw)) / 2, var(--gut)) + var(--pad));transform:translate3d(calc(var(--pin) * var(--p, 0) * var(--dist, 0px) * -1),0,0);will-change:transform')}>
               {items.map((c, i) => (
                 <article key={c.href} style={sx(`flex:none;width:${cardW};display:flex;flex-direction:column;gap:16px;scroll-snap-align:start`)}>
                   <Link href={c.href} aria-label={c.title} tabIndex={-1} style={sx(`background:#E0F3EF;overflow:hidden;position:relative;height:${photoH};border-radius:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px`)}>
@@ -96,7 +96,7 @@ export function HScroll({ kind, tone = 'warm', label, heading, cta, ctaHref = '/
             </div>
           </div>
           <div style={sx('display:var(--dnph);padding:0 var(--gut)')}>
-            <div aria-hidden="true" style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:16px')}>
+            <div aria-hidden="true" style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:16px')}>
               <span style={sx('font-size:var(--cap);font-weight:500;color:var(--s-sub)')}>01</span>
               <span style={sx('flex:1;display:block;height:2px;background:var(--s-line)')}><span style={sx('display:block;height:100%;width:calc(var(--p, 0) * 100%);background:#F3385F')} /></span>
               <span style={sx('font-size:var(--cap);font-weight:500;color:var(--s-sub)')}>{String(items.length).padStart(2, '0')}</span>

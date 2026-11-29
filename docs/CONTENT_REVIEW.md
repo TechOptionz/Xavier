@@ -29,6 +29,9 @@ Nothing below was resolved by guessing. Each item is published exactly as the ap
 
 ## C. Content intentionally absent
 
+- **Community logos**: the home page "Member of our community" strip uses the five logo files served by the live
+  site, which are Logoipsum placeholder marks rather than real member companies. Supply approved client logos (and
+  permission to show them) and replace the entries in `COMMUNITY_LOGOS` (`src/data/site.ts`) before launch.
 - **Testimonials**: the old site attributes reviews to three named customers, but no approved review text was
   supplied. The final design has no testimonial section, and none was added. No ratings or review markup are published.
 - **Pricing, processing times, guarantees, government affiliations**: none stated anywhere.

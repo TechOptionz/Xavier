@@ -24,7 +24,7 @@ export default async function FindASpacePage({ searchParams }: { searchParams: S
     <>
       <EnquiryBand tone="mute" hero badge="Find a space" title="Find your ideal workspace." lead="Share your requirements, request a tour or enquire about an office." intent={firstParam(q.intent)} location={firstParam(q.location)} space={firstParam(q.space)} />
       <section data-tone="white" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
           <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg)')}>
             <Badge variant="dark">How to get started</Badge>
             <h2 data-reveal="words" style={sx('margin:0;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;color:#1B1117;text-wrap:balance')}>Your next workspace starts here.</h2>

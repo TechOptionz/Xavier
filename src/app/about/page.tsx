@@ -44,7 +44,7 @@ export default function AboutPage() {
       />
 
       <section data-tone="deep" style={sx('background:var(--s-bg);padding:0 var(--gut);overflow:hidden')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:var(--sech) 0 var(--sech) var(--pad);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:var(--sech) 0 var(--sech) var(--pad);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line)')}>
           <div data-reveal="fade" style={sx('display:flex;gap:16px;height:var(--striph2);margin-right:calc(-1 * var(--gut) - 120px)')}>
             {STRIP.map((id) => {
               const f = FILES[id];
@@ -57,7 +57,7 @@ export default function AboutPage() {
       <Amenities tone="soft" />
 
       <section data-tone="warm" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
           <div style={sx('display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px')}>
             <div style={sx('flex:1 1 420px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0')}>
               <Badge variant="dark">Locations</Badge>

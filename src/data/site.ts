@@ -13,18 +13,20 @@ export const SITE = {
   description: 'Flexible workspaces and business support for entrepreneurs and teams across Dubai.',
 } as const;
 
-export interface Service { slug: string; name: string; copy: string }
+/** `photo` is a three-digit file prefix from data/images.ts (FILES). */
+export interface Service { slug: string; name: string; copy: string; photo: string }
 export interface Location { slug: string; name: string; address: string; desc: string }
 export interface Space { slug: string; name: string; copy: string }
-export interface Amenity { name: string; copy: string }
+/** `icon` is a key of ICONS (components/ui/Pic). */
+export interface Amenity { name: string; copy: string; icon: string }
 export interface Faq { q: string; a: string }
 
 export const SERVICES: Service[] = [
-  { slug: 'ejari', name: 'EJARI Services', copy: 'Enquire about support with EJARI registration for your office requirements.' },
-  { slug: 'corporate', name: 'Corporate Services', copy: 'Discuss your corporate administration and business support needs with our team.' },
-  { slug: 'pro', name: 'PRO Services', copy: 'Speak to Xavier about available PRO and administrative support.' },
-  { slug: 'business-setup', name: 'Business Setup', copy: 'Explore assistance with establishing your business in Dubai.' },
-  { slug: 'trademark-registration', name: 'Trademark Registration', copy: 'Contact the team to discuss trademark registration support.' },
+  { slug: 'ejari', name: 'EJARI Services', copy: 'Enquire about support with EJARI registration for your office requirements.', photo: '080' },
+  { slug: 'corporate', name: 'Corporate Services', copy: 'Discuss your corporate administration and business support needs with our team.', photo: '081' },
+  { slug: 'pro', name: 'PRO Services', copy: 'Speak to Xavier about available PRO and administrative support.', photo: '082' },
+  { slug: 'business-setup', name: 'Business Setup', copy: 'Explore assistance with establishing your business in Dubai.', photo: '083' },
+  { slug: 'trademark-registration', name: 'Trademark Registration', copy: 'Contact the team to discuss trademark registration support.', photo: '084' },
 ];
 
 export const LOCATIONS: Location[] = [
@@ -48,11 +50,28 @@ export const OTHER_SPACES: Array<Pick<Space, 'slug' | 'name'>> = [
   { slug: 'virtual-office', name: 'Virtual offices' },
 ];
 
+export interface CommunityLogo { name: string; src: string; w: number; h: number }
+
+/**
+ * Logos for the "Member of our community" strip. These are the five files the live site serves, which
+ * are Logoipsum placeholder marks, not real member companies. Replace with approved client logos
+ * (see docs/CONTENT_REVIEW.md); `w`/`h` are the intrinsic size of each file.
+ */
+export const COMMUNITY_LOGOS: CommunityLogo[] = [
+  { name: 'Logoipsum', src: '/images/community/logoipsum-1.svg', w: 173, h: 41 },
+  { name: 'Logoipsum', src: '/images/community/logoipsum-2.svg', w: 181, h: 34 },
+  { name: 'Logoipsum', src: '/images/community/logoipsum-3.svg', w: 131, h: 43 },
+  { name: 'Logoipsum', src: '/images/community/logoipsum-4.svg', w: 163, h: 43 },
+  { name: 'Logoipsum', src: '/images/community/logoipsum-5.svg', w: 169, h: 42 },
+];
+
 export const AMENITIES: Amenity[] = [
-  { name: 'High-speed internet', copy: 'Stay connected throughout the workday.' },
-  { name: 'Meeting rooms', copy: 'Dedicated facilities for professional discussions and presentations.' },
-  { name: 'Kitchen and pantry', copy: 'Take a break in shared refreshment areas.' },
-  { name: 'Printing and scanning', copy: 'Access on-site document facilities.' },
+  { name: 'High-speed internet', copy: 'Stay connected throughout the workday.', icon: 'wifi' },
+  { name: 'Meeting rooms', copy: 'Dedicated facilities for professional discussions and presentations.', icon: 'meeting' },
+  { name: 'Kitchen and pantry', copy: 'Take a break in shared refreshment areas.', icon: 'cup' },
+  { name: 'Printing and scanning', copy: 'Access on-site document facilities.', icon: 'printer' },
+  { name: 'Daily cleaning', copy: 'A clean, well-kept workspace every day.', icon: 'clean' },
+  { name: 'Parking', copy: 'Parking for tenants and visitors.', icon: 'parking' },
 ];
 
 export const FAQS: Faq[] = [

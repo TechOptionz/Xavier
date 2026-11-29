@@ -5,14 +5,14 @@
 --x-teal:#58CBC0;--x-crimson:#F3385F;--x-deep:#19515E;--x-soft:#E0F3EF;--x-mute:#C4E6E1;--x-warm:#FAF9F6;--x-blush:#FCEEF1;--x-white:#fff;--x-ink:#1B1117;
 /* Type and spacing steps (desktop) */
 --h1:72px;--h2:48px;--h3:40px;--h4:24px;--tlg:20px;--tmd:18px;--blg:16px;--btn:15px;--bsm:14px;--lab:14px;--cap:12px;
---gut:40px;--pad:40px;--sec:100px;--sech:50px;--herot:140px;--heroti:150px;--herob:88px;
+--maxw:1520px;--mh:1;--gut:40px;--pad:40px;--sec:100px;--sech:50px;--herot:140px;--heroti:150px;--herob:88px;
 --stack:48px;--hg:24px;--splitgap:96px;--cardpad:32px;
 --c2:repeat(2,minmax(0,1fr));--c3:repeat(3,minmax(0,1fr));--c4:repeat(4,minmax(0,1fr));
 --split:minmax(0,1fr) minmax(0,1fr);--faqcols:minmax(0,1fr) minmax(0,796px);--bandcols:minmax(0,1fr) minmax(0,558px);
 --herocards:minmax(0,856fr) minmax(0,328fr);--heroh:400px;--wide:span 2;--feat:minmax(0,562px) minmax(0,1fr);
 --o1:16px;--o2:62px;--o3:0px;--o4:40px;
 --ddesk:flex;--dmob:none;--btnw:auto;--endalign:end;
---on-crimson:#1B1117;--logow:160px;--logowf:180px;--striph:300px;--striph2:210px;--stripw:92px;--gcols:4;--h1s:60px;--flipo:-1;--flipp:1;--pin:1;--stickpos:sticky;--hsov:hidden;--stageh:100vh;--dph:none;--dnph:block;--dnphf:flex;--herot2:calc(84px + clamp(28px,5vh,64px));--herob2:clamp(36px,6vh,72px);--heroph:clamp(340px,calc(100vh - 230px),600px);
+--on-crimson:#1B1117;--logow:160px;--logowf:180px;--striph:300px;--striph2:210px;--stripw:92px;--gcols:4;--h1s:60px;--flipo:-1;--flipp:1;--pin:1;--stickpos:sticky;--hsov:hidden;--stageh:100vh;--dph:none;--dnph:block;--dnphf:flex;--herot2:calc(84px + clamp(28px,5vh,64px));--herob2:clamp(36px,6vh,72px);--heroph:clamp(340px,calc(100vh - 230px),600px);--lsh:325vh;--lspad:clamp(96px,13vh,120px) var(--gut) clamp(32px,5vh,56px);--dtall:block;
 --ph:repeating-linear-gradient(135deg,rgba(25,81,94,.06) 0 14px,rgba(25,81,94,.12) 14px 28px);
 --phd:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,rgba(255,255,255,.11) 14px 28px);
 }
@@ -31,16 +31,18 @@
 --faqcols:minmax(0,1fr);--bandcols:minmax(0,1fr);--herocards:minmax(0,2fr) minmax(0,1fr);--feat:minmax(0,1fr) minmax(0,1fr);
 --o1:0px;--o2:0px;--o3:0px;--o4:0px;--ddesk:none;--dmob:flex;--gcols:3;--h1s:44px;--heroph:clamp(320px,52vh,480px);
 }}
+/* Short desktop viewports: the pinned locations showcase drops its intro paragraph to fit the stage. */
+@media (max-height:779px){:root{--dtall:none}}
 @media (max-width:759px){:root{
 --h1:36px;--h2:32px;--h3:28px;--h4:20px;--tlg:18px;--tmd:16px;
 --gut:12px;--pad:12px;--sec:60px;--sech:32px;--herot:112px;--heroti:112px;--herob:56px;
 --stack:32px;--hg:16px;--splitgap:32px;
 --c2:minmax(0,1fr);--c3:minmax(0,1fr);--c4:minmax(0,1fr);--split:minmax(0,1fr);
---herocards:minmax(0,1fr);--heroh:230px;--heroph:280px;--herot2:112px;--wide:span 1;--feat:minmax(0,1fr);--btnw:100%;--logow:128px;--logowf:140px;--striph:171px;--striph2:162px;--stripw:128px;--gcols:2;--h1s:34px;--flipo:0;--flipp:0;--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none;--endalign:start;
+--herocards:minmax(0,1fr);--heroh:230px;--heroph:280px;--herot2:112px;--wide:span 1;--feat:minmax(0,1fr);--btnw:100%;--logow:128px;--logowf:140px;--striph:171px;--striph2:162px;--stripw:128px;--gcols:2;--h1s:34px;--flipo:0;--flipp:0;--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none;--endalign:start;--mh:0;--lsh:auto;--lspad:var(--sec) var(--gut);--dtall:block;
 }}
 /* Reduced motion: scroll-driven sections fall back to normal flow. */
-html[data-reduce]{--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none}
-@media (prefers-reduced-motion:reduce){:root{--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none}}
+html[data-reduce]{--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none;--lsh:auto;--lspad:var(--sec) var(--gut);--dtall:block}
+@media (prefers-reduced-motion:reduce){:root{--pin:0;--stickpos:static;--hsov:auto;--stageh:auto;--dph:flex;--dnph:none;--dnphf:none;--lsh:auto;--lspad:var(--sec) var(--gut);--dtall:block}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 body{margin:0;background:#fff;color:#212529;font-family:var(--font-inter),Inter,system-ui,sans-serif;font-size:16px;line-height:1.4;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -60,6 +62,32 @@ select option{color:#1B1117}
    they are named utilities here and must outrank the inline base declarations. */
 .hv-nav:hover{color:#19515E!important;background:#E0F3EF!important}
 .hv-card:hover{border-color:#58CBC0!important}
+.am-card:hover{border-color:#58CBC0!important;box-shadow:0 18px 40px -24px rgba(25,81,94,.45)}
+.am-card:hover .am-tile{background:#58CBC0!important;color:#19515E!important;transform:translateY(-2px)}
+.am-card:hover .am-ghost{opacity:.09!important}
+/* Home "Our spaces" cards. The column drifts with the section's scroll progress (--p, set by the motion
+   engine on the [data-track="view"] section); the card lifts, its photograph eases in and the arrow
+   turns crimson on hover or keyboard focus. */
+.sp-col{transform:translate3d(0,calc((.5 - var(--p,.5)) * var(--k,1) * 28px),0);will-change:transform}
+.sp-card{transition:border-color .35s,box-shadow .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.sp-media img{transition:transform 1.2s cubic-bezier(.19,1,.22,1)}
+.sp-media svg{animation:spfloat 6s ease-in-out infinite}
+.sp-go{transition:background .35s,border-color .35s,color .35s,transform .5s cubic-bezier(.22,1,.36,1)}
+.sp-card:focus-visible{border-color:#58CBC0!important}
+.sp-card:focus-visible .sp-go{background:#F3385F!important;border-color:#F3385F!important;color:#1B1117!important;transform:rotate(-45deg)}
+@media (hover:hover){
+.sp-card:hover{border-color:#58CBC0!important;box-shadow:0 26px 48px -30px rgba(25,81,94,.55);transform:translateY(-6px)}
+.sp-card:hover .sp-media img{transform:scale(1.06)}
+.sp-card:hover .sp-go{background:#F3385F!important;border-color:#F3385F!important;color:#1B1117!important;transform:rotate(-45deg)}
+}
+@keyframes spfloat{50%{transform:translateY(-5px)}}
+@media (max-width:1199px){.sp-col{transform:none}}
+html[data-reduce] .sp-col,html[data-reduce] .sp-card{transform:none!important}
+html[data-reduce] .sp-media svg,html[data-reduce] .sp-media img{animation:none;transition:none;transform:none!important}
+@media (prefers-reduced-motion:reduce){
+.sp-col,.sp-card{transform:none!important}
+.sp-media svg,.sp-media img{animation:none;transition:none;transform:none!important}
+}
 .hv-line:hover{background:var(--s-line)!important}
 .hv-sub:hover{color:#60565C!important}
 .hv-fg:hover{color:var(--s-fg)!important}
@@ -70,6 +98,33 @@ select option{color:#1B1117}
 .ac-98:active{transform:scale(.98)!important}
 .ac-99:active{transform:scale(.99)!important}
 .fc-field:focus{border-color:#19515E!important;box-shadow:0 0 0 1px #19515E!important}
+
+/* Community logo strip (components/sections/CommunityStrip.tsx): label column, then an edge-faded
+   marquee. The track holds an even number of copies of the logo set, so -50% is a seamless loop. */
+.cm-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch}
+.cm-label{display:flex;align-items:center;padding:34px 40px 34px 0;border-right:1px solid var(--s-line)}
+.cm-view{display:flex;align-items:center;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.cm-track{display:flex;align-items:center;width:max-content;margin:0;padding:0;list-style:none;animation:cmslide 48s linear infinite}
+.cm-view:hover .cm-track{animation-play-state:paused}
+.cm-item{flex:none;display:flex;align-items:center;padding:0 clamp(24px,3.2vw,48px)}
+.cm-item img{display:block;height:30px;width:auto}
+@keyframes cmslide{to{transform:translateX(-50%)}}
+@media (max-width:759px){
+.cm-wrap{grid-template-columns:minmax(0,1fr)}
+.cm-label{padding:24px 0 0;border-right:0}
+.cm-view{padding:20px 0 24px}
+.cm-item img{height:24px}
+}
+html[data-reduce] .cm-view{-webkit-mask-image:none;mask-image:none;padding:20px 0}
+html[data-reduce] .cm-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:20px}
+html[data-reduce] .cm-item[data-dup]{display:none}
+html[data-reduce] .cm-item{padding:0 clamp(16px,2vw,28px)}
+@media (prefers-reduced-motion:reduce){
+.cm-view{-webkit-mask-image:none;mask-image:none;padding:20px 0}
+.cm-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:20px}
+.cm-item[data-dup]{display:none}
+.cm-item{padding:0 clamp(16px,2vw,28px)}
+}
 
 /* Scroll reveals: hide targets before hydration so server-rendered content does not flash. The motion
    engine takes over with inline styles and sets data-motion; a head-script timeout sets it as a failsafe,

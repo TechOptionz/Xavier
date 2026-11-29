@@ -17,7 +17,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
     <>
       <PageHero tone="soft" badge="Legal" title={terms ? 'Terms & Conditions' : 'Privacy Policy'} lead="Xavier Business Centre, Dubai, United Arab Emirates." />
       <section data-tone="warm" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad)')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)')}>
           <div style={sx('max-width:660px;display:flex;flex-direction:column;gap:24px')}>
             <h2 style={sx('margin:0;font-size:var(--h4);font-weight:400;line-height:1.2;letter-spacing:-0.02em;color:#1B1117')}>Approved legal text pending</h2>
             <p style={sx(BODY)}>{terms ? "Xavier's existing approved terms and conditions" : "Xavier's existing approved privacy policy"} will be carried over to this page unchanged once verified.</p>

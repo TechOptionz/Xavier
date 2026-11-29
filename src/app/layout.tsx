@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" style={sx('flex:1;min-width:0')}>{children}</main>
           <ClosingCtaGate>
             <section data-tone="deep" style={sx('background:var(--s-bg);padding:0 var(--gut)')}>
-              <div style={sx('max-width:1280px;margin:0 auto;padding:100px var(--pad) 50px;border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--hg)')}>
+              <div style={sx('max-width:var(--maxw);margin:0 auto;padding:100px var(--pad) 50px;border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--hg)')}>
                 <h2 data-reveal="words" style={sx('margin:0;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;color:var(--s-fg);text-wrap:balance')}>Ready to find your next office?</h2>
                 <p data-reveal="fade" data-delay="400" style={sx('margin:0;font-size:var(--blg);font-weight:300;letter-spacing:-0.02em;color:var(--s-fg);max-width:520px')}>Speak with our team about a workspace that suits your business.</p>
                 <PrimaryButton href="/contact" size="sm" data-reveal="up" data-delay="500">Contact us</PrimaryButton>

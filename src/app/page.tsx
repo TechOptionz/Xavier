@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { enterWords } from '@/components/animations/EnterWords';
-import { LocGrid } from '@/components/locations/LocGrid';
+import { LocShowcase } from '@/components/locations/LocShowcase';
 import { Amenities } from '@/components/sections/Amenities';
 import { Collage } from '@/components/sections/Collage';
+import { CommunityStrip } from '@/components/sections/CommunityStrip';
 import { FaqList } from '@/components/sections/FaqList';
 import { HeroRotator } from '@/components/sections/HeroRotator';
 import { HomeSteps } from '@/components/sections/HomeSteps';
 import { HScroll } from '@/components/sections/HScroll';
-import { ChevronIcon, OutlineButton, PrimaryButton } from '@/components/ui/Buttons';
+import { ArrowIcon, ChevronIcon, OutlineButton, PrimaryButton } from '@/components/ui/Buttons';
 import { Badge, Eyebrow } from '@/components/ui/Labels';
 import { Pic } from '@/components/ui/Pic';
 import type { PicSpec } from '@/components/ui/Pic';
@@ -22,11 +23,14 @@ const H2 = 'margin:0;font-size:var(--h2);font-weight:400;line-height:1.15;letter
 // Photograph (or pictogram, where no approved photograph exists) for each space card, in order.
 const SPACE_PICS: PicSpec[] = [{ pid: 'home-05' }, { pid: 'home-06' }, { icon: 'desks' }, { pid: 'home-08', pos: '50% 45%', ar: '278/156' }];
 
+// Scroll-drift depth per card (multiplies the .sp-col travel), so the row settles at different speeds.
+const SPACE_DRIFT = [1, 2.2, 0.5, 1.6];
+
 export default function HomePage() {
   return (
     <>
       <section data-tone="soft" style={sx('background:var(--s-bg);padding:0 var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:var(--herot2) var(--pad) var(--herob2);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:grid;grid-template-columns:var(--split);gap:var(--stack) 64px;align-items:center')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:var(--herot2) var(--pad) var(--herob2);border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:grid;grid-template-columns:var(--split);gap:var(--stack) 64px;align-items:center')}>
           <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:28px;min-width:0')}>
             <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:16px')}>
               <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:10px')}>
@@ -55,19 +59,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section data-tone="warm" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut);overflow:hidden')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;gap:var(--stack)')}>
+      <CommunityStrip />
+
+      <section data-tone="warm" data-track="view" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut);overflow:hidden')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center;gap:var(--stack)')}>
           <div style={sx('display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--hg)')}>
             <Badge>Our spaces</Badge>
             <h2 data-reveal="words" style={sx(`${H2};max-width:640px;color:#1B1117`)}>A workspace for every stage of your business.</h2>
           </div>
           <div style={sx('width:100%;display:grid;grid-template-columns:var(--c4);gap:24px;align-items:start')}>
             {SPACES.map((s, i) => (
-              <Link key={s.slug} data-reveal="tall" data-delay={400 + i * 100} href="/spaces" className="hv-card" style={sx(`margin-top:var(--o${i + 1});min-height:243px;padding:20px 24px 32px;border-radius:12px;background:#fff;border:1px solid rgba(25,81,94,.14);display:flex;flex-direction:column;gap:8px;color:#1B1117;transition:border-color .35s`)}>
-                <span style={sx('display:block;position:relative;width:100%;max-width:278px;aspect-ratio:278/156;border-radius:8px;overflow:hidden;background:#E0F3EF;margin-bottom:10px')}><Pic {...SPACE_PICS[i]} sizes="278px" /></span>
-                <span style={sx('font-size:var(--tlg);font-weight:500;line-height:1.2;letter-spacing:-0.02em')}>{s.name}</span>
-                <span style={sx('font-size:var(--bsm);line-height:1.3;color:#60565C')}>{s.copy}</span>
-              </Link>
+              // The column carries the stagger offset and the scroll drift (.sp-col reads --p from the
+              // section track); the link inside keeps the reveal, so the two transforms never collide.
+              <div key={s.slug} className="sp-col" style={sx(`margin-top:var(--o${i + 1});--k:${SPACE_DRIFT[i]};min-width:0`)}>
+                <Link data-reveal="tall" data-delay={400 + i * 100} href="/spaces" className="sp-card" style={sx('height:100%;padding:10px;border-radius:16px;background:#fff;border:1px solid rgba(25,81,94,.14);display:flex;flex-direction:column;color:#1B1117')}>
+                  <span className="sp-media" style={sx('display:block;position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#E0F3EF')}>
+                    <Pic {...SPACE_PICS[i]} sizes="(max-width: 759px) 100vw, (max-width: 1199px) 50vw, 340px" />
+                    <span aria-hidden="true" style={sx('position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.92);font-size:var(--cap);font-weight:500;line-height:1;letter-spacing:.02em;color:#19515E')}>{String(i + 1).padStart(2, '0')}</span>
+                  </span>
+                  <span style={sx('display:flex;flex-direction:column;gap:8px;padding:18px 12px 16px')}>
+                    <span style={sx('display:flex;align-items:center;justify-content:space-between;gap:12px')}>
+                      <span style={sx('font-size:var(--tlg);font-weight:500;line-height:1.2;letter-spacing:-0.02em')}>{s.name}</span>
+                      <span aria-hidden="true" className="sp-go" style={sx('flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(25,81,94,.24);display:flex;align-items:center;justify-content:center;color:#19515E')}><ArrowIcon /></span>
+                    </span>
+                    <span style={sx('font-size:var(--bsm);line-height:1.4;color:#60565C;text-wrap:pretty')}>{s.copy}</span>
+                  </span>
+                </Link>
+              </div>
             ))}
           </div>
           <PrimaryButton href="/spaces" size="sm" data-reveal="up" data-delay="400">Explore our spaces</PrimaryButton>
@@ -78,26 +96,14 @@ export default function HomePage() {
 
       <Collage />
 
-      <section data-tone="white" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
-          <div style={sx('display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px')}>
-            <div style={sx('flex:1 1 420px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0')}>
-              <Badge variant="dark">Find us</Badge>
-              <h2 data-reveal="words" style={sx(`${H2};max-width:560px;color:#1B1117`)}>Your business, connected to Dubai.</h2>
-            </div>
-            <p data-reveal="fade" data-delay="400" style={sx('flex:0 1 360px;margin:0;font-size:var(--blg);font-weight:300;line-height:1.4;letter-spacing:-0.02em;color:#212529;text-wrap:pretty')}>Explore Xavier&apos;s five advertised locations and find a workspace in an area that suits your team.</p>
-          </div>
-          <LocGrid variant="cards" />
-          <PrimaryButton href="/locations" size="sm" css="align-self:flex-start">View all locations</PrimaryButton>
-        </div>
-      </section>
+      <LocShowcase />
 
       <Amenities tone="mute" />
 
       <HomeSteps />
 
       <section data-tone="soft" style={sx('background:var(--s-bg);padding:0 var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:var(--sec) var(--pad) calc(var(--stack) + clamp(110px,14vw,200px));border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:var(--sec) var(--pad) calc(var(--stack) + clamp(110px,14vw,200px));border-left:1px solid var(--s-line);border-right:1px solid var(--s-line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px')}>
           <div style={sx('flex:1 1 420px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0')}>
             <Badge edge="line">Gallery</Badge>
             <h2 data-reveal="words" style={sx(`${H2};color:var(--s-fg)`)}>Take a look inside Xavier.</h2>
@@ -106,7 +112,7 @@ export default function HomePage() {
         </div>
       </section>
       <section data-tone="warm" style={sx('background:var(--s-bg);padding:0 var(--gut) var(--sec);display:flow-root')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column')}>
           <div data-reveal="fade" data-delay="200" style={sx('margin-top:calc(-1 * clamp(110px,14vw,200px));background:#19515E;--focus:#58CBC0;border-radius:16px;padding:12px;display:grid;grid-template-columns:var(--feat);gap:16px 40px')}>
             <Link href="/gallery" aria-label="View gallery" tabIndex={-1} style={sx('background:#E0F3EF;overflow:hidden;position:relative;aspect-ratio:1/1;border-radius:12px;display:flex;align-items:flex-end;min-width:0')}><Pic pid="home-48" sizes="(max-width: 759px) 100vw, 562px" /></Link>
             <div style={sx('display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding:20px 28px 28px 12px;min-width:0')}>

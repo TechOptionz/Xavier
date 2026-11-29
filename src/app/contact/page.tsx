@@ -18,7 +18,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
     <>
       <EnquiryBand tone="soft" hero badge="Contact" title="Let's talk about your workspace." lead="Tell us what your business needs and our team can help you explore the available options." intent={firstParam(q.intent)} location={firstParam(q.location)} space={firstParam(q.space)} />
       <section data-tone="warm" style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
-        <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
+        <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;flex-direction:column;gap:var(--stack)')}>
           <div style={sx('display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px')}>
             <div style={sx('flex:1 1 420px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0')}>
               <Badge variant="dark">Find us</Badge>

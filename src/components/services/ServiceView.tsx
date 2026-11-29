@@ -14,7 +14,7 @@ import { ProcessFlow, ProcessTabs } from './ServiceProcess';
 import type { ProcessStep } from './ServiceProcess';
 
 const SECTION = 'background:var(--s-bg);padding:var(--sec) var(--gut)';
-const WRAP = 'max-width:1280px;margin:0 auto;padding:0 var(--pad)';
+const WRAP = 'max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)';
 const H2 = 'margin:0;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;color:var(--s-fg);text-wrap:balance';
 const HEAD_COL = 'display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0';
 const HEAD_ROW = 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px';
@@ -74,7 +74,7 @@ export function ServiceView({ service: s, page: d }: { service: Service; page: S
             <p data-reveal="fade" data-delay="400" style={sx('margin:0;max-width:480px;font-size:var(--blg);font-weight:300;line-height:1.5;letter-spacing:-0.02em;color:var(--s-fg);text-wrap:pretty')}>{d.purpose}</p>
             <TextLink href={enquireHref} css="letter-spacing:-0.02em" data-reveal="up" data-delay="500">Discuss your requirements</TextLink>
           </div>
-          <div data-reveal="block" data-delay="200" style={sx(`order:${left ? 'var(--flipo)' : '0'};border-radius:16px;background:#FCEEF1;border:1px solid rgba(243,56,95,.22);padding:clamp(24px,4vw,48px);min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;min-width:0`)}>
+          <div data-reveal="block" data-delay="200" style={sx(`order:${left ? 'var(--flipo)' : '0'};border-radius:16px;background:#FCEEF1;border:1px solid rgba(243,56,95,.22);padding:clamp(24px,4vw,48px);min-height:calc(260px * var(--mh));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;min-width:0`)}>
             <span style={sx('width:9px;height:9px;transform:rotate(45deg);border:1.5px solid #F3385F')} />
             <p style={sx('margin:0;font-size:var(--h4);font-weight:400;line-height:1.3;letter-spacing:-0.02em;color:#1B1117;text-wrap:balance')}>{s.copy}</p>
             <span style={sx('font-size:var(--cap);font-weight:500;color:#60565C')}>{s.name}</span>
@@ -98,7 +98,7 @@ export function ServiceView({ service: s, page: d }: { service: Service; page: S
             {d.areas === 'cards' ? (
               <div style={sx('display:grid;grid-template-columns:var(--c4);gap:16px;align-items:start')}>
                 {d.items.map((a, i) => (
-                  <div key={a.t} data-reveal="tall" data-delay={300 + i * 100} className="hv-card" style={sx(`margin-top:var(--o${i + 1});min-height:210px;padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(25,81,94,.14);display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .35s`)}>
+                  <div key={a.t} data-reveal="tall" data-delay={300 + i * 100} className="hv-card" style={sx(`margin-top:var(--o${i + 1});min-height:calc(210px * var(--mh));padding:24px;border-radius:12px;background:#fff;border:1px solid rgba(25,81,94,.14);display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .35s`)}>
                     <LineIcon d={a.i} size={28} stroke={1.3} css="margin-bottom:12px" />
                     <span style={sx('font-size:var(--tlg);font-weight:500;line-height:1.2;letter-spacing:-0.02em;color:#1B1117')}>{a.t}</span>
                     <span style={sx('font-size:var(--bsm);line-height:1.45;color:#60565C')}>{a.d}</span>
@@ -109,7 +109,7 @@ export function ServiceView({ service: s, page: d }: { service: Service; page: S
             {d.areas === 'stack' ? (
               <div style={sx('width:100%;max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:20px')}>
                 {d.items.map((a, i) => (
-                  <div key={a.t} data-stack-card="" style={sx(`position:var(--stickpos);top:calc(108px + ${i * 16}px);min-height:240px;padding:clamp(24px,4vw,44px);border-radius:20px;background:${STACK_BGS[i % 4]};border:1px solid rgba(25,81,94,.16);display:flex;flex-wrap:wrap;gap:20px 44px;align-items:flex-start`)}>
+                  <div key={a.t} data-stack-card="" style={sx(`position:var(--stickpos);top:calc(108px + ${i * 16}px);min-height:calc(240px * var(--mh));padding:clamp(24px,4vw,44px);border-radius:20px;background:${STACK_BGS[i % 4]};border:1px solid rgba(25,81,94,.16);display:flex;flex-wrap:wrap;gap:20px 44px;align-items:flex-start`)}>
                     <div style={sx('flex:none;display:flex;flex-direction:column;gap:18px')}>
                       <span style={sx('font-size:var(--cap);font-weight:500;color:#60565C')}>{pad2(i)} / 04</span>
                       <LineIcon d={a.i} size={36} stroke={1.2} />

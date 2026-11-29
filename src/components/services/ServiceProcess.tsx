@@ -53,7 +53,7 @@ export function ProcessFlow({ tone, heading, steps, enquireHref }: { tone: Tone;
     <section data-tone={tone} data-flow="" style={sx('background:var(--s-bg);padding:0 var(--gut)')}>
       <div ref={trackRef} data-track="1" style={sx('position:relative;min-height:calc(var(--pin) * 250vh)')}>
         <div style={sx('position:var(--stickpos);top:0;min-height:var(--stageh);display:flex;align-items:center;padding:clamp(84px,12vh,116px) 0 clamp(36px,6vh,64px)')}>
-          <div style={sx('width:100%;max-width:1280px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:var(--split);gap:var(--stack) var(--splitgap);align-items:center')}>
+          <div style={sx('width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:var(--split);gap:var(--stack) var(--splitgap);align-items:center')}>
             <div style={sx('display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0')}>
               <Eyebrow>Process</Eyebrow>
               <h2 data-reveal="words" style={sx(H2)}>{heading}</h2>

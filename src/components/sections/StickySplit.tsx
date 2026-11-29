@@ -28,7 +28,7 @@ interface StickySplitProps {
 export function StickySplit({ tone = 'white', side = 'left', label, heading, body, note, cta, ctaHref = '/spaces', items }: StickySplitProps) {
   return (
     <section data-tone={tone} style={sx('background:var(--s-bg);padding:var(--sec) var(--gut)')}>
-      <div style={sx('max-width:1280px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:var(--split);gap:var(--stack) var(--splitgap);align-items:start')}>
+      <div style={sx('max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:var(--split);gap:var(--stack) var(--splitgap);align-items:start')}>
         <div style={sx(`order:${side === 'right' ? 'var(--flipp)' : '0'};position:var(--stickpos);top:128px;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:var(--hg);min-width:0`)}>
           <Eyebrow>{label}</Eyebrow>
           <h2 data-reveal="words" style={sx('margin:0;font-size:var(--h2);font-weight:400;line-height:1.15;letter-spacing:-0.03em;color:var(--s-fg);text-wrap:balance')}>{heading}</h2>

@@ -7,15 +7,28 @@ import { IMAGE_QUALITY, Pic, resolvePhoto } from '@/components/ui/Pic';
 import { getMotion } from '@/lib/motion';
 import { sx } from '@/lib/sx';
 
-type Slot = 'TL' | 'TR' | 'BL' | 'BC' | 'BR';
+type Slot = 'TL' | 'TR' | 'BL' | 'BR' | 'TC' | 'BC';
 
-// Five slots per stage, all clear of the centred statement. Tile sizes come from the placement map and are never enlarged.
-const SLOTS: Record<Slot, [string, string]> = { TL: ['6%', '13%'], TR: ['78%', '11%'], BL: ['8%', '58%'], BC: ['43%', '70%'], BR: ['76%', '58%'] };
-const CAP: Record<Slot, number> = { TL: 42, TR: 42, BL: 34, BC: 26, BR: 34 };
-// Each photograph's slot in stages 1, 2 and 3 (null = hidden in that stage).
-const PLAN: Array<[string, [Slot | null, Slot | null, Slot | null]]> = [
-  ['home-09', ['TL', null, 'BC']], ['home-10', ['TR', null, null]], ['home-11', ['BL', null, 'BR']], ['home-12', ['BC', null, 'BL']], ['home-13', ['BR', null, null]],
-  ['home-14', [null, 'TL', null]], ['home-15', [null, 'TR', null]], ['home-16', [null, 'BL', null]], ['home-17', [null, 'BC', null]], ['home-18', [null, 'BR', 'TR']], ['home-19', [null, null, 'TL']],
+// Three frame formats keep the composition on a grid: portrait (4:5) and landscape (4:3) in the side
+// columns, a small 16:10 above and below the statement. Each is capped by viewport height so the
+// columns never collide, and by px so the small source photographs are not stretched.
+const PORTRAIT = { w: 'min(20vw, 420px, 36.8vh)', h: 'min(25vw, 525px, 46vh)' };
+const LANDSCAPE = { w: 'min(20vw, 420px, 40vh)', h: 'min(15vw, 315px, 30vh)' };
+const SMALL = { w: 'min(15vw, 320px, 28.8vh)', h: 'min(9.375vw, 200px, 18vh)' };
+// Side columns sit 4% in from each edge, staggered top to bottom; all slots clear the centred statement.
+const SLOTS: Record<Slot, { left: string; top: string; w: string; h: string }> = {
+  TL: { left: '4%', top: '9%', ...PORTRAIT },
+  BL: { left: '4%', top: '61%', ...LANDSCAPE },
+  TR: { left: `calc(96% - ${LANDSCAPE.w})`, top: '11%', ...LANDSCAPE },
+  BR: { left: `calc(96% - ${PORTRAIT.w})`, top: '46%', ...PORTRAIT },
+  TC: { left: `calc(50% - ${SMALL.w} / 2)`, top: '6%', ...SMALL },
+  BC: { left: `calc(50% - ${SMALL.w} / 2)`, top: '76%', ...SMALL },
+};
+// Each photograph (file id, focal point) and its slot in stages 1, 2 and 3 (null = hidden in that stage).
+const PLAN: Array<[string, string, [Slot | null, Slot | null, Slot | null]]> = [
+  ['010', '50% 55%', ['TL', null, 'BR']], ['152', '50% 40%', ['TR', 'BL', null]], ['063', '50% 50%', ['BL', null, 'TC']], ['021', '50% 60%', ['BR', null, null]], ['020', '50% 50%', ['BC', null, null]],
+  ['150', '40% 50%', [null, 'TL', null]], ['154', '50% 50%', [null, 'TR', 'BL']], ['156', '50% 40%', [null, 'BR', 'TL']], ['140', '50% 50%', [null, 'TC', null]], ['022', '50% 45%', [null, 'BC', null]],
+  ['155', '50% 45%', [null, null, 'TR']], ['151', '50% 50%', [null, null, 'BC']],
 ];
 const SPRING = 'cubic-bezier(.22,1,.36,1)';
 
@@ -44,15 +57,15 @@ export function Collage() {
         <div style={sx('position:var(--stickpos);top:0;height:var(--stageh);min-height:calc(var(--pin) * 560px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--stack);padding:var(--sec) calc(var(--gut) + var(--pad))')}>
           <div aria-hidden="true" style={sx('position:absolute;inset:0;background-image:radial-gradient(rgba(243,56,95,.3) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 60% 56% at 50% 50%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 60% 56% at 50% 50%,#000 10%,transparent 72%)')} />
           <div style={sx('display:var(--dnph);position:absolute;inset:0')}>
-            {PLAN.map(([id, slots]) => {
-              const im = resolvePhoto({ pid: id });
+            {PLAN.map(([id, pos, slots]) => {
+              const im = resolvePhoto({ file: id });
               if (!im) return null;
               const key = slots[stage] || slots.slice(0, stage).reverse().find(Boolean) || slots.find(Boolean) || 'TL';
-              const [left, top] = SLOTS[key];
+              const { left, top, w, h } = SLOTS[key];
               const on = !!slots[stage];
               return (
-                <div key={id} aria-hidden={!on} style={sx(`position:absolute;left:${left};top:${top};width:min(${im.w}px, 17vw, ${((CAP[key] * im.w) / im.h).toFixed(1)}vh);aspect-ratio:${im.w}/${im.h};opacity:${on ? 1 : 0};transform:${on ? 'scale(1)' : 'scale(.9)'};border-radius:12px;overflow:hidden;background:#E0F3EF;transition:left 1s ${SPRING},top 1s ${SPRING},width 1s ${SPRING},opacity .7s ease,transform 1s ${SPRING}`)}>
-                  <Image src={im.src} alt={im.alt} fill sizes="(max-width: 759px) 1px, 17vw" quality={IMAGE_QUALITY} loading="lazy" style={sx(`object-fit:cover;object-position:${im.pos};display:block`)} />
+                <div key={id} aria-hidden={!on} style={sx(`position:absolute;left:${left};top:${top};width:${w};height:${h};opacity:${on ? 1 : 0};transform:${on ? 'scale(1)' : 'scale(.9)'};border-radius:16px;overflow:hidden;background:#E0F3EF;box-shadow:0 24px 48px -24px rgba(27,17,23,.32);transition:left 1s ${SPRING},top 1s ${SPRING},width 1s ${SPRING},height 1s ${SPRING},opacity .7s ease,transform 1s ${SPRING}`)}>
+                  <Image src={im.src} alt={im.alt} fill sizes="(max-width: 759px) 1px, 20vw" quality={IMAGE_QUALITY} loading="lazy" style={sx(`object-fit:cover;object-position:${pos};display:block`)} />
                 </div>
               );
             })}
